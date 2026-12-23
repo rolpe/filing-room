@@ -112,8 +112,9 @@ Two lessons worth more than the numbers:
 | full-checklist golden set | BILL, RPD | 80 | 91.0% (now 92.3%) | 92.5% | 62% / 100% | $1.93 |
 | + recency fix | BILL, RPD | 80 | 93.6% (now 94.9%) | 94.0% | 62% / 100% | $1.91 |
 | **held-out, frozen system** | **BOX** | **40** | **89.7%** | **100%** | 57% / 100% | **$0.99** |
+| answer prompt v2 | BILL, RPD | 80 | 96.2% | 98.5% | 62% / 100% | $1.99 |
 
-**"Now" figures** are the recorded answers regraded against the reviewed answer key, not new runs. On 2026-12-23 nine doubtful hand-drafted answers were checked against the filings and corrected where needed. One change moved a score: "not found" is now also accepted for Rapid7's 2025 buyback spending, because its cash flow statement has no repurchase line. Runs on the earlier 38-item set and on Box score the same. The files in `results/` keep the grades given at the time, so `./fr compare` and the Evaluation area still show the original figures.
+**"Now" figures** are the recorded answers regraded against the reviewed answer key, not new runs. On 2026-12-23 nine doubtful hand-drafted answers were checked against the filings and corrected where needed. One change moved a score: "not found" is now also accepted for Rapid7's 2025 buyback spending, because its cash flow statement has no repurchase line. Answer prompt v2, the earlier 38-item runs and the Box runs score the same. The files in `results/` keep the grades given at the time, so `./fr compare` and the Evaluation area still show the original figures.
 
 Abstention P / R: of the times the agent said "not found", how often that was right / of the questions the filings don't answer, how many it caught. Models: Claude Sonnet 5 answers and writes memos; Claude Opus 5 grades. Total API spend for the whole project, including dead ends, was about $18.
 
@@ -163,7 +164,7 @@ Caveats: each pipeline run is from September and each agent run from November, s
 ### What I'd do next
 
 1. **Second-chance retrieval on "not found"**: when the model abstains, let it write its own search query and try again. Targets the one real weakness (3 of 4 held-out misses). Agent mode, above, tested a general version of this: it recovered 5 of the pipeline's 8 false "not found" answers across the tuning set and Box, at higher cost and with one new premature-stop failure. A narrower version, used only after the pipeline says "not found", would keep the pipeline's cost on the other answers. That version is now built as hybrid mode (above), simulated but not yet run live.
-2. **Answer prompt v2**: cite a quote for every fact in the answer (4 tuning answers were only partly supported), don't add unrequested comparisons, and answer "none/$0" when the filings show it instead of "not found".
+2. **Answer prompt v2** (done, 2026-12-23): quotes for every fact, no unrequested comparisons, and "none/$0" as an answer when the filings show it. One run on the tuning set: fully supported answers went from 63 to 66 of 67, with no right answer turned wrong. Accuracy went from 73 to 75 of 78 as first graded, and from 74 to 75 against the reviewed answer key, which also accepts the baseline's "not found" for Rapid7's buybacks. The one remaining gain, Rapid7's CEO, is not evidence for the prompt, because an earlier search change had already fixed it. Not run on Box. BILL's remaining performance obligations answer still adds a timing split it doesn't quote.
 3. **Grade the prose, not just the number**, so "right value, wrong direction" errors fail the checklist eval rather than surfacing only in the memo.
 4. **Batch API for evals** (50% cheaper; evals don't need instant answers).
 5. **Embeddings** only if keyword search stops being enough, e.g. on filings with less standard vocabulary.
