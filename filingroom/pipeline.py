@@ -1,7 +1,7 @@
 """Adding a company beyond the three case studies, and running its checklist end to end.
 
 Used by the CLI (`./fr add`, `./fr run`) and the local UI's "Add a company" flow. Companies added this way
-get split "user": they never enter evals or the golden set (they have no hand-built answer key), but their
+get split "user": they never enter evals or the golden set (they have no answer key), but their
 numeric answers are checked automatically against the SEC's structured XBRL data.
 """
 

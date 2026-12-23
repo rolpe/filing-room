@@ -1,6 +1,6 @@
-"""Build the golden set: numeric answers from XBRL company facts, plus hand-verified items.
+"""Build the golden set: numeric answers from XBRL company facts, plus model-drafted items to be checked by hand.
 
-golden/manual.jsonl  - hand-written items (text answers, not_found items, any numeric XBRL can't give)
+golden/manual.jsonl  - model-drafted items (text answers, not_found items, any numeric XBRL can't give)
 golden/golden.jsonl  - generated: XBRL-derived items + manual items. Rebuild with `./fr golden`.
 """
 
@@ -95,11 +95,11 @@ def load(tickers: list[str] | None = None) -> list[dict]:
 
 
 def review_sheet() -> str:
-    """golden/REVIEW.md: every hand-drafted item as a checklist a human can verify against the quote."""
+    """golden/REVIEW.md: every model-drafted item as a checklist a human can verify against the quote."""
     qs = checklist.by_id()
     items = [json.loads(l) for l in MANUAL.read_text().splitlines() if l.strip() and not l.startswith("//")]
     lines = ["# Golden set review", "",
-             "Hand-drafted golden answers. For each: read the quote, confirm it says what the expected answer "
+             "Model-drafted golden answers. For each: read the quote, confirm it says what the expected answer "
              "claims for the right period, then change `\"verified\": \"claude-draft\"` to `\"human\"` for that id "
              "in `golden/manual.jsonl`. Regenerate this sheet with `./fr golden --final`.", ""]
     for t in sorted({i["ticker"] for i in items}):

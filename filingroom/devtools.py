@@ -33,7 +33,7 @@ EVAL_RAW = config.CLI_RAW
 MAX_SPOT_ITEMS = 10
 FALLBACK_PER_ITEM_USD = 0.031          # used only if no recorded run can give a better estimate
 
-# The bar the project set before building (README "How accuracy was measured").
+# The bar the project set before the held-out run (README "How accuracy was measured").
 PASS_BAR = {"accuracy": (">=", 85.0), "citation_support_rate": (">=", 90.0), "unsupported_claim_rate": ("<=", 10.0)}
 NAME_RE = re.compile(r"^[A-Za-z0-9_.\-]{1,80}$")
 
@@ -368,7 +368,7 @@ def _manual_items() -> dict[str, dict]:
 
 
 def review_status() -> dict[str, str]:
-    """Current check state per golden id: human / claude-draft / needs-fix for hand-built items, sec-data otherwise."""
+    """Current check state per golden id: human / claude-draft / needs-fix for model-drafted items, sec-data otherwise."""
     return {i: m.get("verified", "claude-draft") for i, m in _manual_items().items()}
 
 
@@ -394,7 +394,7 @@ def edit_manual_line(text: str, item_id: str, verified: str, note: str | None) -
 
 
 def review(item_id: str, action: str, note: str = "") -> dict:
-    """Mark a hand-built answer-key item as checked, as needing a fix (with a note), or undo. Writes in place."""
+    """Mark a model-drafted answer-key item as checked, as needing a fix (with a note), or undo. Writes in place."""
     if action not in REVIEW_STATES:
         raise ValueError("Unknown review action.")
     note = " ".join(str(note or "").split())[:300]

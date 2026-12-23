@@ -21,7 +21,7 @@ export function EvalRunsPage() {
         <section>
           <div className="sec-head">
             <h2>Accuracy across runs</h2>
-            <span className="muted">Bars show 95% intervals · pass bar set before building: accuracy ≥ {bar.accuracy.value}% · citation support ≥ {bar.citation_support_rate.value}% · unsupported claims ≤ {bar.unsupported_claim_rate.value}%</span>
+            <span className="muted">Bars show 95% intervals · pass bar set before the held-out run: accuracy ≥ {bar.accuracy.value}% · citation support ≥ {bar.citation_support_rate.value}% · unsupported claims ≤ {bar.unsupported_claim_rate.value}%</span>
           </div>
           <Trend runs={[...d.runs].reverse()} bar={bar.accuracy.value} />
         </section>

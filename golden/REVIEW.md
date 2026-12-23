@@ -1,6 +1,6 @@
 # Golden set review
 
-Hand-drafted golden answers. For each: read the quote, confirm it says what the expected answer claims for the right period, then change `"verified": "claude-draft"` to `"human"` for that id in `golden/manual.jsonl`. Regenerate this sheet with `./fr golden --final`.
+Model-drafted golden answers. For each: read the quote, confirm it says what the expected answer claims for the right period, then change `"verified": "claude-draft"` to `"human"` for that id in `golden/manual.jsonl`. Regenerate this sheet with `./fr golden --final`.
 
 ## BILL (27/27 verified)
 
