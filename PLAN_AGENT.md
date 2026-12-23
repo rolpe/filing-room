@@ -1,6 +1,6 @@
 # Agent mode alongside the pipeline: design and findings
 
-This is the design of agent mode, the reasons for each decision, and what building and measuring it found. It was written on 2026-11-21 as a plan, after reading the engine, the eval harness, the CLI and the current LangGraph docs. The plan was then carried out: increments 1 to 7 and 9 were built, increment 8's paid run was skipped, agent mode had one held-out run on BOX, and a hybrid mode was built and simulated. Sections 1 to 13 are the design, with changes made during the build noted where they apply; §14 records what each step found.
+This is the design of agent mode, the reasons for each decision, and what building and measuring it found. It was written on 2026-11-21 as a plan, after reading the engine, the eval harness, the CLI and the current LangGraph docs. The plan was then carried out: increments 1 to 7 and 9 were built, increment 8's paid run was skipped, agent mode had one held-out run on BOX, and a hybrid mode was built, simulated and later run live once, on 13 questions (2026-12-23). Sections 1 to 13 are the design, with changes made during the build noted where they apply; §14 records what each step found.
 
 ## 1. The short version
 

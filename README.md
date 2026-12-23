@@ -160,12 +160,11 @@ The design, decisions and item-by-item findings are in [PLAN_AGENT.md](PLAN_AGEN
 
 ## What I'd do next
 
-1. **Finish checking the answer key by hand**, since every accuracy figure rests on it.
-2. **Test on a new held-out company, with repeated runs.** Prompt v2 and hybrid mode both need this, and Box can no longer provide it.
-3. **Recover missed passages.** This is the engine's main weakness. Hybrid mode is the first attempt.
-4. **Grade the prose, not just the number**, so "right value, wrong direction" fails the checklist test instead of surfacing only in the memo.
-5. **Use the Batch API for evaluations**, which don't need instant answers and would cost half as much.
-6. **Add embeddings** only if keyword search stops being enough.
+1. **Test on a new held-out company, with repeated runs.** Prompt v2 and hybrid mode both need this, and Box can no longer provide it.
+2. **Recover missed passages.** This is the engine's main weakness. Hybrid mode is the first attempt.
+3. **Grade the prose, not just the number**, so "right value, wrong direction" fails the checklist test instead of surfacing only in the memo.
+4. **Use the Batch API for evaluations**, which don't need instant answers and would cost half as much.
+5. **Add embeddings** only if keyword search stops being enough.
 
 ## Command line
 
