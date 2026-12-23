@@ -2,7 +2,7 @@
 
 A first-look screening tool for US public companies, built for take-private deal teams and public-equity analysts. Add a company and filing-room reads its recent SEC filings, answers 39 screening questions with quotes that code has checked against the source, and drafts a screening memo. It runs on your own machine.
 
-**How accurate is it?** I tuned the answering engine on two companies, froze it, then ran it once on a third it had never seen (Box). It got 35 of 39 graded answers right (89.7%; 95% interval 76–96%) and correctly said "not found" on all 4 questions the filings don't answer. That is one run on one company, and the answer key is only partly checked by a person. The app now uses a newer answer prompt that has been measured on the two tuning companies but not on Box. [Full results and limits](#how-accuracy-was-measured).
+**How accurate is it?** I tuned the answering engine on two companies, froze it, then ran it once on a third it had never seen (Box). It got 35 of 39 graded answers right (89.7%; 95% interval 76–96%) and correctly said "not found" on all 4 questions the filings don't answer. That is one run on one company, against an answer key built from SEC data and answers Claude drafted and I checked. The app now uses a newer answer prompt that has been measured on the two tuning companies but not on Box. [Full results and limits](#how-accuracy-was-measured).
 
 ## What you get
 
@@ -86,7 +86,7 @@ The engine was built as an experiment before it became a tool.
 ### Limits
 
 - **Small samples, single runs.** Each result is one run, and answers vary between runs: in agent mode, one of 20 questions changed grade between two runs minutes apart.
-- **The answer key is only partly checked by a person.** Of 120 expected answers, 36 come from SEC XBRL data and 84 were drafted by Claude, each with its source quote or how it was searched for. On 2026-12-23 Claude compared all 84 with the filings again and flagged nine as doubtful; I read the filing passages for those nine and accepted its recommendation on each. No person had checked the other 75 at that point. The app's Golden set screen shows the current count.
+- **The answer key was drafted by a model, then checked by one person.** Of 120 expected answers, 36 come from SEC XBRL data and 84 were drafted by Claude, each with its source quote or how it was searched for. On 2026-12-23 Claude compared all 84 with the filings again and flagged nine as doubtful; I read the filing passages for those nine and accepted its recommendation on each. I then checked the other 75 against their passages, with no changes. The 36 from SEC data are not marked as checked by a person.
 - **The current prompt has no held-out result.** Box was run with answer prompt v1. The app now uses v2, measured on BILL and Rapid7 only.
 - **A model does part of the grading.** Claude Opus 5 judges text answers and citation support. Numbers are graded by code.
 - **The *To review* status didn't catch these errors.** In all five full runs since fix 4 below (three pipeline, two agent), every wrong answer appeared as *Verified* or *Not disclosed*, never as *To review*.
