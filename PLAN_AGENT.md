@@ -350,6 +350,8 @@ Three BILL questions through `agent.answer_question` and `llm.complete_tools`, l
 - **The not-found guidance is followed loosely.** RPD:rev_nrr ran five searches over three turns before answering not_found, more than the prompt's "two or three", at $0.069 the costliest question here. It was right, and it would have hit the old 30,000 budget.
 - **One wasted call:** RPD:op_nongaap_quarter asked `get_chunk` with no neighbours for a chunk it had just been shown, and got the "already shown" stub. Harmless here; worth counting in the subset.
 
+> **Regraded 2026-12-23.** The figures below are as recorded. After nine hand-drafted answers were reviewed, "not found" is also accepted for RPD:cap_buyback_spend, which adds one correct answer to each mode: tuning set 74/78 (94.9%) for the pipeline and 75/78 (96.2%) for agent mode; both sets together 109/117 and 113/117; simulated hybrid 113/117; "not found" graded wrong falls from 6, 2 and 2 to 5, 1 and 1. Box, the flips and the sign tests are unchanged. Nothing was rerun.
+
 ### Found in increment 7 (2026-11-21; paid, $3.70: subset $0.78, full run $2.92)
 
 **Subset.** 20 items drawn at random, stratified by company and grade (seed 20261121; `golden/agent-subset-20.txt`). Agent 19/20, the recorded pipeline run 20/20 on the same items (by chance none of the pipeline's five misses was drawn). The one miss, RPD:rev_customers, cited the press release's "over 11,500 customers" instead of the 10-Q's 11,772, which the same prompt had found in the increment 5 spot check.

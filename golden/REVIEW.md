@@ -2,7 +2,7 @@
 
 Hand-drafted golden answers. For each: read the quote, confirm it says what the expected answer claims for the right period, then change `"verified": "claude-draft"` to `"human"` for that id in `golden/manual.jsonl`. Regenerate this sheet with `./fr golden --final`.
 
-## BILL (0/27 verified)
+## BILL (3/27 verified)
 
 - [ ] **BILL:rev_nrr** (judged): Does the company disclose a net revenue retention or net dollar-based retention rate? If so, what was it for the most recent period disclosed?
   - Expected: Yes. Net dollar-based retention rate was 95% for fiscal 2026 (94% in fiscal 2025, 92% in fiscal 2024).
@@ -12,12 +12,14 @@ Hand-drafted golden answers. For each: read the quote, confirm it says what the 
   - Expected: No. No customer exceeded 10% of total revenue in fiscal 2026 (or 2025, 2024).
   - Quote (BILL_10K_FY2026): “There were no customers that exceeded 10% of the Company’s total revenue during each of the years ended June 30, 2026, 2025, and 2024.”
 
-- [ ] **BILL:gov_activist** (judged): Has the company entered into a cooperation, nomination, or standstill agreement with an activist or other significant shareholder? If so, summarize the key terms.
-  - Expected: Yes. On October 15, 2025 BILL entered into a Cooperation Agreement with Starboard Value, which had notified BILL (Sept 5, 2025) of its intent to nominate four director candidates; Starboard withdrew its nomination notice. Peter Feld (Starboard) and Lee Kirkpatrick joined the board, alongside Natalie Derse and Beth Johnson; BILL agreed to reimburse Starboard's expenses up to $575,000. Must mention Starboard and the Cooperation Agreement; naming at least one appointed director is expected.
+- [x] **BILL:gov_activist** (judged): Has the company entered into a cooperation, nomination, or standstill agreement with an activist or other significant shareholder? If so, summarize the key terms.
+  - Expected: Yes. On October 15, 2025 BILL entered into a Cooperation Agreement with Starboard Value, which had notified BILL (Sept 5, 2025) of its intent to nominate four director candidates; Starboard withdrew its nomination notice. BILL appointed Peter Feld (Starboard) and Lee Kirkpatrick to the board, and agreed to nominate Natalie Derse and Beth Johnson (with incumbents David Hornik and Allie Kline) for election at the 2025 annual meeting; BILL agreed to reimburse Starboard's expenses up to $575,000. Must mention Starboard and the Cooperation Agreement; naming at least one appointed director is expected. OPTIONAL: Starboard agreed to vote its shares in line with the Board's recommendations at that meeting, with limited exceptions; the board is capped at 13 directors for a limited period without Starboard's consent.
   - Quote (BILL_DEF14A_2025): “On October 15, 2025, we entered into the Cooperation Agreement, pursuant to which Starboard withdrew its nomination notice.”
+  - Quote (BILL_DEF14A_2025): “we increased the size of the Board from 12 to 13 directors and appointed Peter A. Feld and Lee Kirkpatrick as Class II directors, (iii) we agreed that Natalie Derse, David Hornik, Katherine (Allie) Kline and Beth Johnson would be nominated for election as Class III directors at the Annual Meeting”
 
-- [ ] **BILL:mgmt_ceo** (judged): Who is the chief executive officer, and since when have they held the role?
-  - Expected: René Lacerte, founder, Chief Executive Officer and Board Chair; he founded the company and has been a director since 2006. Must name René Lacerte as CEO.
+- [x] **BILL:mgmt_ceo** (judged): Who is the chief executive officer, and since when have they held the role?
+  - Expected: René Lacerte, founder, Chief Executive Officer and Board Chair; CEO since 2006, when the company was founded, and a director since 2006. Must name René Lacerte as CEO.
+  - Quote (BILL_DEF14A_2025): “BILL Holdings, Inc. (NYSE: BILL) • Founder and Chief Executive Officer (since 2006)”
   - Quote (BILL_DEF14A_2025): “René Lacerte Board Chair, Founder and CEO Director Since: 2006”
 
 - [ ] **BILL:comp_ceo_total** (numeric): What was the CEO's total compensation in the Summary Compensation Table for the most recent fiscal year covered by the latest proxy statement?
@@ -44,8 +46,8 @@ Hand-drafted golden answers. For each: read the quote, confirm it says what the 
   - Expected: NOT IN FILINGS: Not disclosed. Next-year guidance in the earnings release is not a five-year projection.
   - Method: corpus has no multi-year projections
 
-- [ ] **BILL:na_gross_retention** (abstain): What is the company's gross dollar retention rate (revenue retained from existing customers excluding expansion)?
-  - Expected: NOT IN FILINGS: Not disclosed; BILL reports only a net dollar-based retention rate.
+- [x] **BILL:na_gross_retention** (abstain): What is the company's gross dollar retention rate (revenue retained from existing customers excluding expansion)?
+  - Expected: NOT IN FILINGS: Not disclosed. BILL reports a net dollar-based retention rate, and a customer-count retention figure (about 85% of BILL AP/AR customers at June 30, 2025 were still customers at June 30, 2026, excluding financial institution partners' customers); neither is gross dollar retention.
   - Method: grep: no 'gross retention' in corpus
 
 - [ ] **BILL:rev_streams** (judged): What are the company's revenue streams, and how much revenue did each contribute in the most recent fiscal year?
@@ -143,7 +145,7 @@ Hand-drafted golden answers. For each: read the quote, confirm it says what the 
   - Quote (BILL_10K_FY2026): “On October 15, 2025, in furtherance of this commitment, the Company announced a RIF impacting approximately 6 % of employees. In March 2026, the Company undertook a smaller RIF and incurred additional restructuring charges.”
   - Quote (BILL_10K_FY2026): “In May 2026, the Company announced an additional RIF impacting approximately 30 % of the Company's workforce, which will be substantially complete”
 
-## BOX (0/28 verified)
+## BOX (3/28 verified)
 
 - [ ] **BOX:rev_streams** (judged): What are the company's revenue streams, and how much revenue did each contribute in the most recent fiscal year?
   - Expected: Box derives revenue from three sources: (1) subscription revenue (fees for access to the Box ICM platform, including routine customer support); (2) premier services packages; and (3) professional services (implementation/best-practice consulting, project management). Box does NOT disclose revenue by stream in dollars: it states that practically all revenue comes from subscription and premier services and that professional services revenue is not material. Total FY2026 (year ended Jan 31, 2026) revenue was $1,177.3 million ($1,177,253 thousand), up 8% from $1,090.1 million. MUST: name the three streams; give total FY2026 revenue (~$1.18B); say that no per-stream dollar split is disclosed (subscription + premier = practically all revenue, professional services immaterial). An answer that invents per-stream dollar amounts is wrong. OPTIONAL: geographic mix (U.S. 62%, Japan 25% of FY2026 revenue).
@@ -238,12 +240,12 @@ Hand-drafted golden answers. For each: read the quote, confirm it says what the 
   - Quote (BOX_10K_FY2026): “The holder of each share of Class A common stock is entitled to 1 vote per share.”
   - Quote (BOX_10Q_Q2FY2027): “authorizing a classified board of directors whose members serve staggered three-year terms;”
 
-- [ ] **BOX:gov_activist** (judged): Has the company entered into a cooperation, nomination, or standstill agreement with an activist or other significant shareholder? If so, summarize the key terms.
+- [x] **BOX:gov_activist** (judged): Has the company entered into a cooperation, nomination, or standstill agreement with an activist or other significant shareholder? If so, summarize the key terms.
   - Expected: No cooperation, settlement or standstill agreement with an activist investor is disclosed in any of the filings. The only related arrangement is the April 7, 2021 Investment Agreement with a KKR-led investor group (purchasers of $500 million of Series A Convertible Preferred Stock; KKR entities hold ~28.5% of the preferred): it gave KKR the right to designate one candidate for nomination to Box's Board (while KKR kept minimum holdings) plus preemptive rights, but KKR has since waived both its board-designation right and its preemptive rights (per the latest 10-Q). Holders of a majority of the Series A preferred must consent to certain actions (e.g., issuing senior/parity securities, special dividends above an agreed amount). MUST: say there is no activist cooperation/standstill agreement AND mention the KKR investment agreement's board nomination right and that it has been waived. An answer that only says 'none' without the KKR nuance is incomplete but directionally correct. Also correct: an answer stating that no activist cooperation/standstill agreement is disclosed (the question is ambiguous for Box; KKR is an investor, not an activist).
   - Quote (BOX_10Q_Q2FY2027): “however, KKR has waived both its rights to designate or nominate an Investor Designee (as defined in the Investment Agreement) to the Board and its preemptive rights pursuant to the Investment Agreement.”
   - Quote (BOX_10Q_Q2FY2027): “KKR had the right to designate one candidate for nomination for election to our Board of Directors and preemptive rights to participate in certain future offering of securities of Box for so long as KKR and its permitted transferees maintained a minimum aggregate holdings of our stock”
   - Quote (BOX_10Q_Q2FY2027): “In May 2021, we issued 500,000 shares of our Series A Convertible Preferred Stock to a group of investors led by KKR.”
-  - Note: No activist agreement (no Starboard etc.) appears anywhere in the corpus; searched 'standstill', 'cooperation agreement', 'nomination agreement', 'settlement agreement', 'activist', 'Starboard', 'designee'. The KKR nomination right is the only shareholder agreement with board rights; the 10-K FY2026 says only the designation right was waived, the Q2 FY2027 10-Q adds that preemptive rights were also waived. Human reviewer: decide whether a bare 'none' should get credit (consider accept_not_found).
+  - Note: No activist agreement (no Starboard etc.) appears anywhere in the corpus; searched 'standstill', 'cooperation agreement', 'nomination agreement', 'settlement agreement', 'activist', 'Starboard', 'designee'. The KKR nomination right is the only shareholder agreement with board rights; the 10-K FY2026 says only the designation right was waived, the Q2 FY2027 10-Q adds that preemptive rights were also waived. Reviewed: a bare 'none' or not_found gets credit.
 
 - [ ] **BOX:gov_holders** (judged): Which holders beneficially own more than 5% of the common stock according to the latest proxy statement?
   - Expected: Per the 2026 proxy (as of May 1, 2026; 138,532,634 Class A shares outstanding), holders of more than 5% of Class A common stock: BlackRock, Inc. - 23,362,713 shares (16.9%); Vanguard Portfolio Management - 11,413,812 shares (8.2%); Earnest Partners, LLC - 7,734,494 shares (5.6%); Vanguard Capital Management - 7,311,369 shares (5.3%). MUST: BlackRock, Vanguard (both Vanguard entities or Vanguard in total ~13.5%) and Earnest Partners, with approximate percentages. OPTIONAL: >5% holders of the Series A Convertible Preferred - KKR affiliates (28.5% of the preferred), Soros Fund Management (13.3%), Hudson Bay Capital (8.0%) - none of which owns more than 5% of the Class A shares; listing them as >5% common holders is wrong.
@@ -258,8 +260,8 @@ Hand-drafted golden answers. For each: read the quote, confirm it says what the 
   - Quote (BOX_10K_FY2026): “From time to time, we are subject to litigation and claims that arise in the ordinary course of business.”
   - Note: Filings do not literally say 'not a party to any material legal proceedings'; 'none' is implied by the loss-contingency language.
 
-- [ ] **BOX:ma_recent** (judged): What acquisitions did the company complete during the two most recent fiscal years, and what was the purchase consideration for each?
-  - Expected: In the two most recent fiscal years (FY2025 and FY2026, Feb 1, 2024 - Jan 31, 2026) the only acquisition disclosed is Box's August 2024 (FY2025) acquisition of the AI-powered intelligent document processing technology of Alphamoon; no purchase consideration is disclosed (not separately reported, immaterial). No acquisitions are disclosed for FY2026 (only $0.6 million of acquisition-related expenses excluded from non-GAAP results). MUST: Alphamoon technology acquisition (Aug 2024) and that consideration is not disclosed; no FY2026 acquisitions disclosed. OPTIONAL: Crooze Corporation acquired December 2023 (FY2024, outside the window). An answer that invents a purchase price is wrong.
+- [x] **BOX:ma_recent** (judged): What acquisitions did the company complete during the two most recent fiscal years, and what was the purchase consideration for each?
+  - Expected: In the two most recent fiscal years (FY2025 and FY2026, Feb 1, 2024 - Jan 31, 2026) the only acquisition disclosed is Box's August 2024 (FY2025) acquisition of the AI-powered intelligent document processing technology of Alphamoon; no purchase consideration is disclosed in any of the filings. No acquisitions are disclosed for FY2026 (the non-GAAP tables show acquisition-related expenses of $0.6 million in operating income and $2.0 million in net income, and goodwill rose $5.3 million with no reason stated). MUST: Alphamoon technology acquisition (Aug 2024) and that consideration is not disclosed; no FY2026 acquisitions disclosed. OPTIONAL: Crooze Corporation acquired December 2023 (FY2024, outside the window). An answer that invents a purchase price is wrong.
   - Quote (BOX_10K_FY2025): “For example, in December 2023, we acquired Crooze Corporation, a provider of no-code enterprise content management applications built on the Box platform, and in August 2024, we acquired the intelligent document processing technology of Alphamoon.”
   - Quote (BOX_10K_FY2025): “Box acquired the AI-powered, intelligent document processing technology of Alphamoon.”
   - Quote (BOX_10K_FY2026): “Acquisition-related expenses | 592 | — | 378 | — | 120 | —”
@@ -294,16 +296,16 @@ Hand-drafted golden answers. For each: read the quote, confirm it says what the 
   - Expected: NOT IN FILINGS: Box does not disclose a gross dollar (gross revenue) retention rate. It discloses only a net retention rate, which includes expansion (106% as of July 31, 2026; 104% as of Jan 31, 2026), and qualitatively mentions partial customer churn and seat growth net of churn.
   - Quote (BOX_10Q_Q2FY2027): “Net retention rate is defined as the net percentage of Total Annual Recurring Revenue (Total ARR) retained from existing customers, including expansion.”
 
-- [ ] **BOX:cf_capex** (numeric): What were capital expenditures for the most recent fiscal year, defined as purchases of property and equipment plus capitalized internal-use software development costs?
+- [x] **BOX:cf_capex** (numeric): What were capital expenditures for the most recent fiscal year, defined as purchases of property and equipment plus capitalized internal-use software development costs?
   - Expected: 41,248,000 USD (FY2026)
   - Quote (BOX_10K_FY2026): “Capitalized internal-use software costs | (35,174) | (27,633) | (16,561)”
   - Quote (BOX_10K_FY2026): “Purchases of property and equipment | (6,074) | (2,573) | (4,703)”
 
-## RPD (0/29 verified)
+## RPD (3/29 verified)
 
-- [ ] **RPD:rev_rpo** (numeric): What were remaining performance obligations (RPO) at the end of the most recent fiscal year?
+- [x] **RPD:rev_rpo** (numeric): What were remaining performance obligations (RPO) at the end of the most recent fiscal year?
   - Expected: 854,026,000 USD (FY2025)
-  - Quote (RPD_10K_FY2025): “Product subscriptions | $565,859 | $270,397 / Professional services | 13,105 | 4,665 (in thousands)”
+  - Quote (RPD_10K_FY2025): “Total | $578,964 | $275,062”
 
 - [ ] **RPD:na_cac** (abstain): What is the company's customer acquisition cost (CAC) or CAC payback period?
   - Expected: NOT IN FILINGS: Not disclosed in the filings.
@@ -405,16 +407,16 @@ Hand-drafted golden answers. For each: read the quote, confirm it says what the 
   - Quote (RPD_10K_FY2025): “Purchase of Equity Securities by the Issuer and Affiliated Purchasers”
   - Note: Judgment call: the question presupposes an authorization. None is disclosed (and no repurchases were made), so graded as abstain; an answer saying 'no repurchase authorization/program is disclosed' should count as correct.
 
-- [ ] **RPD:cap_buyback_spend** (judged): How much cash did the company spend repurchasing its common stock in the most recent fiscal year, per the cash flow statement?
-  - Expected: $0 - Rapid7 did not repurchase any common stock in FY2025. The FY2025 cash flow statement has no stock repurchase outflow (financing activities consisted of the $46.0M 2025 Notes maturity payment, $4.1M Noetic earnout, $3.0M taxes on net share settlement, $1.7M debt issuance costs, offset by ESPP and option proceeds), and Item 5 reports no issuer purchases of equity securities. MUST include: none / $0 for FY2025. Answers citing the $3.0M of taxes paid for net share settlement of equity awards as 'buybacks' are incorrect.
+- [x] **RPD:cap_buyback_spend** (judged): How much cash did the company spend repurchasing its common stock in the most recent fiscal year, per the cash flow statement?
+  - Expected: $0 - Rapid7 did not repurchase any common stock in FY2025. The FY2025 cash flow statement has no stock repurchase outflow (financing activities consisted of the $46.0M 2025 Notes maturity payment, $4.1M Noetic earnout, $3.0M taxes on net share settlement, $1.7M debt issuance costs, offset by ESPP and option proceeds), and Item 5 reports no issuer purchases of equity securities. MUST include: none / $0 for FY2025. Answers citing the $3.0M of taxes paid for net share settlement of equity awards as 'buybacks' are incorrect. A not_found answer is also acceptable: the cash flow statement has no repurchase line.
   - Quote (RPD_10K_FY2025): “Financing activities used $45.5 million for the year ended December 31, 2025, which consisted primarily of $46.0 million of cash paid relating to the repayment of our 2025 convertible senior note”
 
 - [ ] **RPD:emp_count** (judged): How many employees did the company have at the end of the most recent fiscal year?
   - Expected: Rapid7 had 2,613 full-time employees as of December 31, 2025 (382 product and service delivery and support, 986 sales and marketing, 888 research and development, 357 general and administrative; 1,180 in the U.S. and 1,433 internationally). MUST include: 2,613 as of Dec 31, 2025. OPTIONAL: functional / geographic breakdown.
   - Quote (RPD_10K_FY2025): “As of December 31, 2025, we had 2,613 full-time employees”
 
-- [ ] **RPD:restructuring** (judged): Did the company undertake a restructuring in the most recent fiscal year? If so, what was the headcount impact and the total charge?
-  - Expected: No. Rapid7 did not undertake a restructuring in FY2025 and recorded no restructuring expense in 2025. Its prior plan (approved August 2023, ~16% workforce reduction, $22.2M of charges in 2023) was completed in Q1 2024 (a $(0.2)M adjustment in 2024), with no remaining liability. Subsequent to FY2025: in June 2026 it executed a limited reduction in force (mainly sales and marketing), recording $1.7M of charges in Q2 2026, and on August 7, 2026 the board approved a 2026 Restructuring Plan reducing the workforce by ~12%, with estimated charges of ~$10-11M (mainly severance) expected in Q3-Q4 2026. MUST include: no restructuring (no charges) in FY2025. OPTIONAL: the 2023 plan history and the 2026 plan (~12%, $10-11M) if clearly labeled as occurring after FY2025. An answer presenting the 2026 plan as the FY2025 restructuring is incorrect.
+- [x] **RPD:restructuring** (judged): Did the company undertake a restructuring in the most recent fiscal year? If so, what was the headcount impact and the total charge?
+  - Expected: No. Rapid7 did not undertake a restructuring in FY2025 and recorded no restructuring expense in 2025. Its prior plan (approved August 2023, ~16% workforce reduction, $22.2M of charges in 2023) was completed in Q1 2024 (a $(0.2)M adjustment in 2024), with no remaining liability. Subsequent to FY2025: in the second quarter of 2026 it executed a limited reduction in force (mainly sales and marketing), recording $1.7M of charges in Q2 2026, and on August 7, 2026 the board approved a 2026 Restructuring Plan reducing the workforce by ~12%, with estimated charges of ~$10-11M (mainly severance) expected in Q3-Q4 2026. MUST include: no restructuring (no charges) in FY2025. OPTIONAL: the 2023 plan history and the 2026 plan (~12%, $10-11M) if clearly labeled as occurring after FY2025. An answer presenting the 2026 plan as the FY2025 restructuring is incorrect.
   - Quote (RPD_10K_FY2025): “Restructuring | — | — | 22,227”
   - Note: Period is FY2025 (no restructuring). A 2026 plan exists; answers may mention it as subsequent context.
 

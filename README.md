@@ -81,7 +81,7 @@ answered checklist ──> Claude: IC memo, every factual sentence tagged with t
 - **Companies:** BILL (June fiscal year; Starboard activist settlement) and Rapid7 (December FY; Jana activist stake, CEO change June 2026) for building and tuning. **Box** (January FY) was held out: not parsed or looked at until the system was frozen (git tag `frozen-for-holdout`), then run once.
 - **Corpus per company:** last two 10-Ks, last four 10-Qs, latest proxy (DEF 14A), latest earnings release (8-K exhibit 99.1).
 - **Citations can't be invented:** the model returns quotes; code checks each one appears word-for-word in the passage it cites. An answer with no verified quote is flagged `unsupported` and scored wrong.
-- **Ground truth:** 120 golden items (40 questions × 3 companies). Numbers come from EDGAR's XBRL financial data, generated automatically; text answers were drafted from the filings with the exact supporting quote and still need checking by hand (`golden/REVIEW.md`, or the Golden set screen in the app's Evaluation area).
+- **Ground truth:** 120 golden items (40 questions × 3 companies). Numbers come from EDGAR's XBRL financial data, generated automatically; text answers were drafted from the filings with the exact supporting quote. Nine of those 84 have been reviewed by hand and 75 still need it (`golden/REVIEW.md`, or the Golden set screen in the app's Evaluation area).
 - **No vector database:** filings use consistent vocabulary and the checklist says where each answer should live, so plain-Python keyword search (BM25) was enough: the right number was in the retrieved passages for 100% of tuning-set numeric questions and 91% on the held-out company.
 
 ### What broke and how it was fixed
@@ -109,9 +109,11 @@ Two lessons worth more than the numbers:
 | baseline | BILL, RPD | 38 | 94.7% | 93.8% | 83% / 100% | $0.75 |
 | + citation `$` fix | BILL, RPD | 38 | 97.4% | 96.9% | 83% / 100% | $0.75 |
 | + neighbor passages | BILL, RPD | 38 | 100% | 97.0% | 100% / 100% | $0.90 |
-| full-checklist golden set | BILL, RPD | 80 | 91.0% | 92.5% | 62% / 100% | $1.93 |
-| + recency fix | BILL, RPD | 80 | 93.6% | 94.0% | 62% / 100% | $1.91 |
+| full-checklist golden set | BILL, RPD | 80 | 91.0% (now 92.3%) | 92.5% | 62% / 100% | $1.93 |
+| + recency fix | BILL, RPD | 80 | 93.6% (now 94.9%) | 94.0% | 62% / 100% | $1.91 |
 | **held-out, frozen system** | **BOX** | **40** | **89.7%** | **100%** | 57% / 100% | **$0.99** |
+
+**"Now" figures** are the recorded answers regraded against the reviewed answer key, not new runs. On 2026-12-23 nine doubtful hand-drafted answers were checked against the filings and corrected where needed. One change moved a score: "not found" is now also accepted for Rapid7's 2025 buyback spending, because its cash flow statement has no repurchase line. Runs on the earlier 38-item set and on Box score the same. The files in `results/` keep the grades given at the time, so `./fr compare` and the Evaluation area still show the original figures.
 
 Abstention P / R: of the times the agent said "not found", how often that was right / of the questions the filings don't answer, how many it caught. Models: Claude Sonnet 5 answers and writes memos; Claude Opus 5 grades. Total API spend for the whole project, including dead ends, was about $18.
 
@@ -131,11 +133,11 @@ tools: search_filings (BM25 with form/topic/period filters) · get_chunk (a pass
 - **Hard budgets in the graph's routing**: at most 6 model calls and 8 tool calls per question, and 100,000 tokens (input, cached input and output summed over calls), after which one last call answers with tools switched off. LangGraph's own recursion limit is only a backstop.
 - **Built with LangGraph**, using only its graph runtime; Claude is called through the project's own `llm.py`, so the spend caps apply. LangSmith tracing is forced off (a test checks no connection is made even when the environment turns it on). The framework is here to make the loop an explicit, testable state machine, not because the problem needs one: the Anthropic SDK alone could run this loop.
 
-**Result: the same direction on the held-out company, with a larger gap, but still no detectable difference in accuracy; agent mode costs more and is slower.** Each mode against the recorded pipeline run (`./fr compare`; 95% intervals). The tuning set is the two companies the pipeline was tuned on (80 items); Box is the held-out company (40 items), run once in each mode with the system frozen.
+**Result: the same direction on the held-out company, with a larger gap, but still no detectable difference in accuracy; agent mode costs more and is slower.** Each mode against the recorded pipeline run (`./fr compare`; 95% intervals), with accuracy regraded against the answer key as reviewed on 2026-12-23 (originally 93.6% and 94.9% on the tuning set). The tuning set is the two companies the pipeline was tuned on (80 items); Box is the held-out company (40 items), run once in each mode with the system frozen.
 
 | | Tuning set: pipeline | Tuning set: agent | Box (held out): pipeline | Box (held out): agent |
 |---|---|---|---|---|
-| Answers correct | 93.6% (73/78; 85.9–97.2) | 94.9% (74/78; 87.5–98.0) | 89.7% (35/39; 76.4–95.9) | 97.4% (38/39; 86.8–99.5) |
+| Answers correct | 94.9% (74/78; 87.5–98.0) | 96.2% (75/78; 89.3–98.7) | 89.7% (35/39; 76.4–95.9) | 97.4% (38/39; 86.8–99.5) |
 | Citations that fully support their answer (judge) | 94.0% (63/67) | 88.6% (62/70) | 100% (33/33) | 97.1% (33/34) |
 | Says "not found" when the filings do answer | 5 of 72 | 2 of 72 | 3 of 36 | 2 of 36 |
 | Says "not found" when that's the truth | 8/8 | 8/8 | 4/4 | 4/4 |
@@ -144,7 +146,7 @@ tools: search_filings (BM25 with form/topic/period filters) · get_chunk (a pass
 | Time per question (mean / 90th percentile) | 4.5 / 7.3 s | 7.9 / 14.3 s | 4.3 / 7.0 s | 7.2 / 12.0 s |
 | Model calls per question | 1 | 2.9 (2.2 tool calls) | 1 | 3.0 (2.3 tool calls) |
 
-Items that changed grade: 3 better and 2 worse on the tuning set, 3 better and 0 worse on Box. Together that is 112/117 against 108/117, 6 better and 2 worse, sign test p = 0.29: the same direction twice, but too few changes to tell from noise.
+Items that changed grade: 3 better and 2 worse on the tuning set, 3 better and 0 worse on Box. Together that is 113/117 against 109/117, 6 better and 2 worse, sign test p = 0.29: the same direction twice, but too few changes to tell from noise.
 
 What agent mode changed, item by item:
 - **Most gains come from questions where the pipeline's one search missed.** On the tuning set it recovered three of the pipeline's five false "not found" answers (BILL's share of revenue outside the US, Rapid7's say-on-pay vote, Rapid7's cooperation agreement with Jana) by searching again with its own words. On Box it recovered two of three (cash at year end, and the customer count, found on its sixth and last call) and fixed one wrong answer (board structure). This is the pipeline's known weakness, and the fix the next-steps list below proposed. Box's acquisition of Alphamoon was missed by both modes.
@@ -156,7 +158,7 @@ Caveats: each pipeline run is from September and each agent run from November, s
 
 **When each mode is the better tool.** The pipeline is cheaper, faster, and best when the question is known in advance and someone has written down where its answer lives, which is the 39-question screen. Agent mode earns its cost when the first search misses: across both sets it turned five of the pipeline's eight false "not found" answers into correct ones. My hypothesis, not measured here, is that it helps most on ad hoc questions, which have no hand-tuned search hints. The app still uses the pipeline; agent mode is CLI-only. The experiment cost $5.41 in API usage, including tests of the loop and the held-out run. The design, every decision and what each step found are in `PLAN_AGENT.md`.
 
-**Hybrid mode: the pipeline first, agent mode only when it comes back empty.** `--mode hybrid` (CLI only) answers with the pipeline and, only when that answer is "not found" or has no verified quote, asks the same question again in agent mode; the agent's answer replaces it unless the agent fails. Simulated from the four recorded runs above, not run live: 112 of 117 right, the same as agent mode, against the pipeline's 108 (4 better, 0 worse, sign test p = 0.125), at 1.30 times the pipeline's cost per question and 1.37 times its mean time, against 1.22 and 1.74 for agent mode. 20 of 120 questions escalated, and on the 12 questions the filings don't answer the agent also said "not found" every time. It can't fix a wrong answer the pipeline gives as answered, which is why it misses two items agent mode got right. The rule was chosen after seeing both modes' results, Box included, so this is an in-sample estimate, not a held-out one. Its evals are written to `results/agent/` and `CHANGELOG-agent-evals.md`, like agent mode's.
+**Hybrid mode: the pipeline first, agent mode only when it comes back empty.** `--mode hybrid` (CLI only) answers with the pipeline and, only when that answer is "not found" or has no verified quote, asks the same question again in agent mode; the agent's answer replaces it unless the agent fails. Simulated from the four recorded runs above, not run live: 113 of 117 right, the same as agent mode, against the pipeline's 109 (4 better, 0 worse, sign test p = 0.125), at 1.30 times the pipeline's cost per question and 1.37 times its mean time, against 1.22 and 1.74 for agent mode. 20 of 120 questions escalated, and on the 12 questions the filings don't answer the agent also said "not found" every time. It can't fix a wrong answer the pipeline gives as answered, which is why it misses two items agent mode got right. The rule was chosen after seeing both modes' results, Box included, so this is an in-sample estimate, not a held-out one. Its evals are written to `results/agent/` and `CHANGELOG-agent-evals.md`, like agent mode's.
 
 ### What I'd do next
 
