@@ -1,4 +1,4 @@
-<!-- purpose: agent mode in-loop messages: a refused tool request, the last tool round, the repair round; each section after a "## " line | last moved: (new, no eval yet) -->
+<!-- purpose: agent mode in-loop messages: a refused tool request, the last tool round, the repair round; each section after a "## " line | last moved: not moved by any eval (text unchanged since commit 62d729c); last measured by results/agent/2026-11-21_1047_agent80 and the held-out results/agent/2026-11-21_1100_HOLDOUT-box, and as hybrid mode's second step by results/agent/2026-12-23_1607_hybrid13 (13 questions) -->
 ## limit
 Limit reached: no more tool calls for this question. Answer now from the passages already shown, or return not_found.
 

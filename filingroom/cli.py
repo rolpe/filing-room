@@ -278,8 +278,8 @@ def main() -> None:
                 if ids - known:
                     sys.exit(f"Not golden ids for {', '.join(tickers)}: {', '.join(sorted(ids - known))}")
             elif not a.full and a.mode == "agent":
-                sys.exit("A full agent-mode eval (80 items) is estimated at $4-6, above the $3 per-command cap. "
-                         "Run a subset with --ids, or raise FILINGROOM_MAX_USD and pass --full.")
+                sys.exit("A full agent-mode eval (80 items) cost about $2.90 with grading when measured, close to "
+                         "the $3 per-command cap. Run a subset with --ids, or raise FILINGROOM_MAX_USD and pass --full.")
             elif not a.full:
                 sys.exit("A full hybrid-mode eval (80 items) is estimated at about $3 with grading, at the $3 "
                          "per-command cap. Run a subset with --ids, or raise FILINGROOM_MAX_USD and pass --full.")

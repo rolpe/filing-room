@@ -58,7 +58,7 @@ export function GoldenPage() {
             <div className="ev-progress">
               <span className="prog wide" role="progressbar" aria-valuemin={0} aria-valuemax={pr.manual} aria-valuenow={pr.checked} aria-label="Answer key checked">
                 <span className="track"><i style={{ transform: `scaleX(${pr.manual ? Math.max(0.01, pr.checked / pr.manual) : 0})` }} /></span>
-                <b>{pr.checked} of {pr.manual}</b>&nbsp;hand-built items checked
+                <b>{pr.checked} of {pr.manual}</b>&nbsp;drafted items checked by hand
               </span>
               {pr.needs_fix > 0 && <span className="status warn"><Icon name="flag" />{pr.needs_fix} need fixing</span>}
               <span className="muted small">{pr.from_sec} taken from SEC data need no check</span>
