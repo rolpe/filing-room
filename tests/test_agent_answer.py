@@ -38,9 +38,23 @@ class AgentAnswerTest(unittest.TestCase):
         self.assertIn("at most 6 turns and 8 tool calls", s)
         self.assertNotIn("{", s)
         rules = answer.load_prompt("answer.md").split("How to answer:")[1]
+        # agent.md is frozen with the v1 answering rules; these are the only places answer.md v2 differs from them.
+        none_rule = [l for l in rules.splitlines(keepends=True) if l.startswith('- "None" and "$0" are answers')]
+        self.assertEqual(len(none_rule), 1)
+        for v2, v1 in [
+            (none_rule[0], ""),
+            ("Support every fact in `answer` with", "Support every answer with"),
+            (" Every number, date, name and condition you state must appear in a quote you cite or be computed from "
+             "figures you quote. Before you finish, check `answer` against your quotes: for any fact without one, "
+             "add the quote or drop the fact.", ""),
+            (" Cover everything the question asks and nothing it doesn't: no prior-period figures, growth rates, "
+             "breakdowns or other comparisons unless the question asks for them.", ""),
+        ]:
+            self.assertEqual(rules.count(v2), 1)
+            rules = rules.replace(v2, v1)
         mine = s.split("How to answer:")[1]
         norm = (lambda t: t.replace("excerpts", "passages").replace("excerpt", "passage"))
-        self.assertEqual(mine.strip(), norm(rules).strip())  # same rules, "excerpts" -> "passages" only
+        self.assertEqual(mine.strip(), norm(rules).strip())  # otherwise the same, "excerpts" -> "passages"
 
     def test_notes_sections(self):
         n = prompts.notes()
