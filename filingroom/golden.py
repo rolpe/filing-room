@@ -1,4 +1,4 @@
-"""Build the golden set: numeric answers from XBRL company facts, plus model-drafted items to be checked by hand.
+"""Build the golden set: numeric answers from XBRL company facts, plus model-drafted items checked by hand.
 
 golden/manual.jsonl  - model-drafted items (text answers, not_found items, any numeric XBRL can't give)
 golden/golden.jsonl  - generated: XBRL-derived items + manual items. Rebuild with `./fr golden`.
