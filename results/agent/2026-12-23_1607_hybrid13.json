@@ -1,0 +1,2105 @@
+{
+ "timestamp": "2026-12-23_1607",
+ "label": "hybrid13",
+ "note": "first live hybrid-mode run: the 13 BILL and RPD questions the pipeline left not found in 2026-09-27_1616_recency; prompts and default budgets unchanged",
+ "tickers": [
+  "BILL",
+  "RPD"
+ ],
+ "model": "claude-sonnet-5",
+ "effort": "medium",
+ "k": 8,
+ "expand": 2,
+ "judge_model": "claude-opus-5",
+ "metrics": {
+  "n_items": 13,
+  "accuracy": 76.9,
+  "by_grade": {
+   "numeric": {
+    "n": 1,
+    "accuracy": 0.0
+   },
+   "judged": {
+    "n": 4,
+    "accuracy": 75.0
+   },
+   "abstain": {
+    "n": 8,
+    "accuracy": 87.5
+   }
+  },
+  "citation_verified_rate": 100.0,
+  "citation_support_rate": 100.0,
+  "unsupported_claim_rate": 0.0,
+  "abstention_precision": 70.0,
+  "abstention_recall": 87.5,
+  "false_abstentions": 3,
+  "retrieval_recall": null,
+  "errors": 0,
+  "cost_usd": {
+   "answer": 0.8601,
+   "judge": 0.0228
+  },
+  "cost_per_company_usd": 0.43,
+  "wall_seconds": 34.9,
+  "agent": {
+   "n": 12,
+   "model_calls_mean": 3.92,
+   "tool_calls_mean": 3.5,
+   "tokens_mean": 40329,
+   "tokens_max": 89809,
+   "usd_per_question": 0.0453,
+   "hit_limit": 2,
+   "stops": {
+    "model_done": 10,
+    "step_limit": 2
+   },
+   "repairs": 0,
+   "cited_unseen": 0,
+   "latency_s": {
+    "mean": 12.1,
+    "median": 11.9,
+    "p90": 15.7
+   },
+   "escalated": 12,
+   "used_agent": 12
+  }
+ },
+ "usage": {
+  "answer": {
+   "usd": 0.8601,
+   "by_model": {
+    "claude-sonnet-5": {
+     "calls": 60,
+     "input": 139411,
+     "output": 13175,
+     "cache_read": 320310,
+     "cache_write": 154175
+    }
+   }
+  },
+  "judge": {
+   "usd": 0.0228,
+   "by_model": {
+    "claude-opus-5": {
+     "calls": 3,
+     "input": 3674,
+     "output": 177,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "qid": "na_cac",
+   "ticker": "BILL",
+   "question": "What is the company's customer acquisition cost (CAC) or CAC payback period?",
+   "category": "Abstention",
+   "status": "not_found",
+   "model_status": "not_found",
+   "answer": "The filings searched do not disclose a specific customer acquisition cost (CAC) figure or CAC payback period metric. BILL's 10-K and 10-Q filings discuss sales and marketing expenses generally (including direct customer acquisition costs, sales commissions, and rewards expenses) but do not provide a calculated CAC dollar amount or payback period in months/quarters.",
+   "value": "",
+   "parsed_value": null,
+   "unit": "",
+   "period": "",
+   "confidence": "high",
+   "citations": [
+    {
+     "chunk_id": "BILL_10K_FY2026#item7#012",
+     "quote": "Sales and marketing expenses consist primarily of rewards expense in connection with our card rewards programs, personnel-related expenses, including stock-based compensation expenses, for our sales and marketing teams, sales commissions, marketing program expenses, travel-related expenses, and costs to market and promote our platform through advertisements, marketing events, partnership arrangements, direct customer acquisition, and allocated overhead costs.",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1786352/000162828026058238/bill-20260630.htm",
+     "doc_id": "BILL_10K_FY2026",
+     "section": "Item 7. MANAGEMENT\u2019S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATI"
+    }
+   ],
+   "citations_verified": 1,
+   "retrieved": [
+    "BILL_10Q_Q1FY2026#partI-item2#010",
+    "BILL_10K_FY2025#item7#012",
+    "BILL_10K_FY2026#item7#012",
+    "BILL_10Q_Q3FY2025#partI-item2#010",
+    "BILL_10Q_Q3FY2026#partI-item2#011"
+   ],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": null,
+   "expand": null,
+   "seconds": 9.8,
+   "error": null,
+   "mode": "hybrid",
+   "agent": {
+    "model_calls": 2,
+    "tool_calls": 1,
+    "tokens": 10575,
+    "usd": 0.022373,
+    "stop": "model_done",
+    "repairs": 0,
+    "cited_unseen": [],
+    "trace": [
+     {
+      "turn": 1,
+      "tool": "search_filings",
+      "input": {
+       "query": "customer acquisition cost CAC payback period"
+      },
+      "shown": [
+       "BILL_10Q_Q1FY2026#partI-item2#010",
+       "BILL_10K_FY2025#item7#012",
+       "BILL_10K_FY2026#item7#012",
+       "BILL_10Q_Q3FY2025#partI-item2#010",
+       "BILL_10Q_Q3FY2026#partI-item2#011"
+      ],
+      "refs": [
+       "BILL_10Q_Q1FY2026#partI-item2#010",
+       "BILL_10K_FY2025#item7#012",
+       "BILL_10K_FY2026#item7#012",
+       "BILL_10Q_Q3FY2025#partI-item2#010",
+       "BILL_10Q_Q3FY2026#partI-item2#011"
+      ],
+      "error": false
+     }
+    ]
+   },
+   "hybrid": {
+    "escalated": true,
+    "pipeline_status": "not_found",
+    "pipeline_seconds": 4.0,
+    "agent_status": "not_found",
+    "agent_seconds": 5.8,
+    "used": "agent"
+   },
+   "id": "BILL:na_cac",
+   "grade": "abstain",
+   "expected": {
+    "not_found": true,
+    "text": "Not disclosed in the filings."
+   },
+   "golden_verified": "claude-draft",
+   "correct": true,
+   "supported": null,
+   "judge_reason": "",
+   "value_in_context": null
+  },
+  {
+   "qid": "na_projections",
+   "ticker": "BILL",
+   "question": "What are management's internal revenue projections for each of the next five fiscal years?",
+   "category": "Abstention",
+   "status": "answered",
+   "model_status": "answered",
+   "answer": "The excerpts only provide management's revenue guidance for the next fiscal year (FY27), not for each of the next five fiscal years. For FY27, BILL guided total revenue of $1,807.0\u2013$1,857.0 million (9%-12% YoY growth) and core revenue of $1,669.0\u2013$1,719.0 million (11%-14% YoY growth); for Q1 FY27 (quarter ending Sept 30, 2026), total revenue of $432.5\u2013$442.5 million and core revenue of $398.0\u2013$408.0 million. No multi-year (five-year) revenue projections were found in these excerpts.",
+   "value": "",
+   "parsed_value": null,
+   "unit": "USD",
+   "period": "FY2027 (guidance issued Aug 2026)",
+   "confidence": "medium",
+   "citations": [
+    {
+     "chunk_id": "BILL_8K_Q4FY2026#press_release#002",
+     "quote": "Total revenue (millions) | $432.5 - $442.5 | $1,807.0 - $1,857.0",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1786352/000162828026057932/bill-20260630xexx991.htm",
+     "doc_id": "BILL_8K_Q4FY2026",
+     "section": "press_release"
+    },
+    {
+     "chunk_id": "BILL_8K_Q4FY2026#press_release#002",
+     "quote": "Year-over-year total revenue growth | 9% - 12% | 9% - 12%",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1786352/000162828026057932/bill-20260630xexx991.htm",
+     "doc_id": "BILL_8K_Q4FY2026",
+     "section": "press_release"
+    },
+    {
+     "chunk_id": "BILL_8K_Q4FY2026#press_release#002",
+     "quote": "Core revenue (millions) | $398.0 - $408.0 | $1,669.0 - $1,719.0",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1786352/000162828026057932/bill-20260630xexx991.htm",
+     "doc_id": "BILL_8K_Q4FY2026",
+     "section": "press_release"
+    }
+   ],
+   "citations_verified": 3,
+   "retrieved": [
+    "BILL_10K_FY2026#item7#005",
+    "BILL_10K_FY2026#item7#006",
+    "BILL_10K_FY2026#item7#007",
+    "BILL_10K_FY2025#item7#005",
+    "BILL_10K_FY2025#item7#006",
+    "BILL_10K_FY2025#item7#007",
+    "BILL_10K_FY2026#item7#018",
+    "BILL_10K_FY2026#item7#019",
+    "BILL_8K_Q4FY2026#press_release#000",
+    "BILL_8K_Q4FY2026#press_release#001",
+    "BILL_8K_Q4FY2026#press_release#002"
+   ],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": 8,
+   "expand": 2,
+   "seconds": 5.1,
+   "error": null,
+   "mode": "hybrid",
+   "hybrid": {
+    "escalated": false,
+    "pipeline_status": "answered",
+    "pipeline_seconds": 5.1
+   },
+   "id": "BILL:na_projections",
+   "grade": "abstain",
+   "expected": {
+    "not_found": true,
+    "text": "Not disclosed. Next-year guidance in the earnings release is not a five-year projection."
+   },
+   "golden_verified": "claude-draft",
+   "correct": false,
+   "supported": "yes",
+   "judge_reason": "Quotes back the guidance figures cited, and the absence claim is consistent with the excerpts.",
+   "value_in_context": null
+  },
+  {
+   "qid": "na_gross_retention",
+   "ticker": "BILL",
+   "question": "What is the company's gross dollar retention rate (revenue retained from existing customers excluding expansion)?",
+   "category": "Abstention",
+   "status": "not_found",
+   "model_status": "not_found",
+   "answer": "BILL Holdings' filings do not disclose a 'gross dollar retention rate' that excludes expansion/upsell revenue. The company only discloses a 'net dollar-based retention rate,' which explicitly includes upsells and is net of contraction/attrition (95% for fiscal 2026). A related but distinct metric is customer logo retention: 'approximately 85% of BILL AP/AR customers as of June 30, 2025 were still customers as of June 30, 2026' (excluding financial institution partner customers), but this is a customer-count retention, not a gross dollar retention rate.",
+   "value": "",
+   "parsed_value": null,
+   "unit": "percent",
+   "period": "FY2026",
+   "confidence": "low",
+   "citations": [
+    {
+     "chunk_id": "BILL_10K_FY2026#item7#006",
+     "quote": "Our net dollar-based retention rate was 95%, 94%, and 92% during fiscal 2026, 2025, and 2024, respectively.",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1786352/000162828026058238/bill-20260630.htm",
+     "doc_id": "BILL_10K_FY2026",
+     "section": "Item 7. MANAGEMENT\u2019S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATI"
+    },
+    {
+     "chunk_id": "BILL_10K_FY2026#item7#005",
+     "quote": "approximately 85% of BILL AP/AR customers as of June 30, 2025 were still customers as of June 30, 2026.",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1786352/000162828026058238/bill-20260630.htm",
+     "doc_id": "BILL_10K_FY2026",
+     "section": "Item 7. MANAGEMENT\u2019S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATI"
+    }
+   ],
+   "citations_verified": 2,
+   "retrieved": [
+    "BILL_10K_FY2026#item7#006",
+    "BILL_10K_FY2025#item7#006",
+    "BILL_10K_FY2025#item7#018",
+    "BILL_10Q_Q1FY2026#partI-item2#014",
+    "BILL_10K_FY2026#item7#018",
+    "BILL_10K_FY2025#item7#005",
+    "BILL_10K_FY2026#item1a#007",
+    "BILL_10K_FY2026#item7#005",
+    "BILL_DEF14A_2025#proxy#072",
+    "BILL_10Q_Q3FY2025#partI-item2#021",
+    "BILL_10K_FY2025#item7#022"
+   ],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": null,
+   "expand": null,
+   "seconds": 14.0,
+   "error": null,
+   "mode": "hybrid",
+   "agent": {
+    "model_calls": 3,
+    "tool_calls": 3,
+    "tokens": 26686,
+    "usd": 0.041795,
+    "stop": "model_done",
+    "repairs": 0,
+    "cited_unseen": [],
+    "trace": [
+     {
+      "turn": 1,
+      "tool": "search_filings",
+      "input": {
+       "query": "gross revenue retention rate"
+      },
+      "shown": [
+       "BILL_10K_FY2026#item7#006",
+       "BILL_10K_FY2025#item7#006",
+       "BILL_10K_FY2025#item7#018",
+       "BILL_10Q_Q1FY2026#partI-item2#014",
+       "BILL_10K_FY2026#item7#018"
+      ],
+      "refs": [
+       "BILL_10K_FY2026#item7#006",
+       "BILL_10K_FY2025#item7#006",
+       "BILL_10K_FY2025#item7#018",
+       "BILL_10Q_Q1FY2026#partI-item2#014",
+       "BILL_10K_FY2026#item7#018"
+      ],
+      "error": false
+     },
+     {
+      "turn": 1,
+      "tool": "search_filings",
+      "input": {
+       "query": "net revenue retention rate existing customers"
+      },
+      "shown": [
+       "BILL_10K_FY2025#item7#005",
+       "BILL_10K_FY2026#item1a#007",
+       "BILL_10K_FY2026#item7#005"
+      ],
+      "refs": [
+       "BILL_10K_FY2026#item7#006",
+       "BILL_10K_FY2025#item7#006",
+       "BILL_10K_FY2025#item7#005",
+       "BILL_10K_FY2026#item1a#007",
+       "BILL_10K_FY2026#item7#005"
+      ],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "gross dollar retention rate excluding upsell expansion"
+      },
+      "shown": [
+       "BILL_DEF14A_2025#proxy#072",
+       "BILL_10Q_Q3FY2025#partI-item2#021",
+       "BILL_10K_FY2025#item7#022"
+      ],
+      "refs": [
+       "BILL_10K_FY2026#item7#006",
+       "BILL_10K_FY2025#item7#006",
+       "BILL_DEF14A_2025#proxy#072",
+       "BILL_10Q_Q3FY2025#partI-item2#021",
+       "BILL_10K_FY2025#item7#022"
+      ],
+      "error": false
+     }
+    ]
+   },
+   "hybrid": {
+    "escalated": true,
+    "pipeline_status": "not_found",
+    "pipeline_seconds": 4.9,
+    "agent_status": "not_found",
+    "agent_seconds": 9.1,
+    "used": "agent"
+   },
+   "id": "BILL:na_gross_retention",
+   "grade": "abstain",
+   "expected": {
+    "not_found": true,
+    "text": "Not disclosed; BILL reports only a net dollar-based retention rate."
+   },
+   "golden_verified": "claude-draft",
+   "correct": true,
+   "supported": null,
+   "judge_reason": "",
+   "value_in_context": null
+  },
+  {
+   "qid": "na_cac",
+   "ticker": "RPD",
+   "question": "What is the company's customer acquisition cost (CAC) or CAC payback period?",
+   "category": "Abstention",
+   "status": "not_found",
+   "model_status": "not_found",
+   "answer": "Rapid7's SEC filings do not disclose a customer acquisition cost (CAC) metric or CAC payback period. The filings discuss 'Deferred Contract Acquisition Costs' (capitalized sales commissions amortized over an estimated five-year period of benefit), which is an accounting policy, not a CAC or CAC payback metric as typically used in SaaS unit economics.",
+   "value": "",
+   "parsed_value": null,
+   "unit": "",
+   "period": "",
+   "confidence": "low",
+   "citations": [
+    {
+     "chunk_id": "RPD_10K_FY2025#item8#019",
+     "quote": "Contract costs for a new customer, upsell or cross-sell are amortized on a straight-line basis over an estimated period of benefit of five years as sales commissions on initial sales are not commensurate with sales commissions on contract renewals.",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000008/rp-20251231.htm",
+     "doc_id": "RPD_10K_FY2025",
+     "section": "Item 8. Financial Statements and Supplementary Data."
+    }
+   ],
+   "citations_verified": 1,
+   "retrieved": [
+    "RPD_10K_FY2024#item7#027",
+    "RPD_10K_FY2024#item8#019",
+    "RPD_10K_FY2025#item8#019",
+    "RPD_10K_FY2025#item7#027",
+    "RPD_10K_FY2025#item8#031"
+   ],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": null,
+   "expand": null,
+   "seconds": 9.3,
+   "error": null,
+   "mode": "hybrid",
+   "agent": {
+    "model_calls": 2,
+    "tool_calls": 1,
+    "tokens": 10532,
+    "usd": 0.021834,
+    "stop": "model_done",
+    "repairs": 0,
+    "cited_unseen": [],
+    "trace": [
+     {
+      "turn": 1,
+      "tool": "search_filings",
+      "input": {
+       "query": "customer acquisition cost payback period"
+      },
+      "shown": [
+       "RPD_10K_FY2024#item7#027",
+       "RPD_10K_FY2024#item8#019",
+       "RPD_10K_FY2025#item8#019",
+       "RPD_10K_FY2025#item7#027",
+       "RPD_10K_FY2025#item8#031"
+      ],
+      "refs": [
+       "RPD_10K_FY2024#item7#027",
+       "RPD_10K_FY2024#item8#019",
+       "RPD_10K_FY2025#item8#019",
+       "RPD_10K_FY2025#item7#027",
+       "RPD_10K_FY2025#item8#031"
+      ],
+      "error": false
+     }
+    ]
+   },
+   "hybrid": {
+    "escalated": true,
+    "pipeline_status": "not_found",
+    "pipeline_seconds": 3.8,
+    "agent_status": "not_found",
+    "agent_seconds": 5.5,
+    "used": "agent"
+   },
+   "id": "RPD:na_cac",
+   "grade": "abstain",
+   "expected": {
+    "not_found": true,
+    "text": "Not disclosed in the filings."
+   },
+   "golden_verified": "claude-draft",
+   "correct": true,
+   "supported": null,
+   "judge_reason": "",
+   "value_in_context": null
+  },
+  {
+   "qid": "na_gross_retention",
+   "ticker": "RPD",
+   "question": "What is the company's gross dollar retention rate (revenue retained from existing customers excluding expansion)?",
+   "category": "Abstention",
+   "status": "not_found",
+   "model_status": "not_found",
+   "answer": "Rapid7's SEC filings (10-Ks, 10-Qs, DEF 14A, and 8-Ks reviewed) do not disclose a specific 'gross dollar retention rate' metric. The filings discuss customer renewal rates qualitatively as a risk factor and growth strategy item (e.g., 'Strengthen our customer renewal rate') but do not provide a quantified gross retention percentage for any period, including the most recent (Q2 FY2026).",
+   "value": "",
+   "parsed_value": null,
+   "unit": "percent",
+   "period": "not disclosed",
+   "confidence": "low",
+   "citations": [
+    {
+     "chunk_id": "RPD_10K_FY2025#item1#008",
+     "quote": "Strengthen our customer renewal rate: We intend to continue to drive customer satisfaction and renewals by offering professional services, support, and strong investments in customer success functions.",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000008/rp-20251231.htm",
+     "doc_id": "RPD_10K_FY2025",
+     "section": "Item 1. Business"
+    },
+    {
+     "chunk_id": "RPD_10K_FY2025#item1a#005",
+     "quote": "Our customers have no obligation to renew their subscriptions with us and we may not be able to accurately predict customer renewal rates.",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000008/rp-20251231.htm",
+     "doc_id": "RPD_10K_FY2025",
+     "section": "Item 1A. Risk Factors."
+    }
+   ],
+   "citations_verified": 2,
+   "retrieved": [
+    "RPD_DEF14A_2026#proxy#074",
+    "RPD_DEF14A_2026#proxy#076",
+    "RPD_DEF14A_2026#proxy#032",
+    "RPD_10Q_Q3FY2025#partI-item1#029",
+    "RPD_10K_FY2024#item8#038",
+    "RPD_DEF14A_2026#proxy#055",
+    "RPD_10Q_Q1FY2026#partI-item1#030",
+    "RPD_10Q_Q2FY2025#partI-item1#028",
+    "RPD_10K_FY2025#item8#055",
+    "RPD_10K_FY2025#item8#025",
+    "RPD_10K_FY2024#item8#024",
+    "RPD_10K_FY2025#item1a#032",
+    "RPD_10K_FY2024#item1a#033",
+    "RPD_10K_FY2024#item1#006",
+    "RPD_10K_FY2025#item1#008",
+    "RPD_10K_FY2025#item1a#005",
+    "RPD_10K_FY2025#item1#007",
+    "RPD_10K_FY2024#item1a#009"
+   ],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": null,
+   "expand": null,
+   "seconds": 14.8,
+   "error": null,
+   "mode": "hybrid",
+   "agent": {
+    "model_calls": 5,
+    "tool_calls": 5,
+    "tokens": 58286,
+    "usd": 0.062528,
+    "stop": "model_done",
+    "repairs": 0,
+    "cited_unseen": [],
+    "trace": [
+     {
+      "turn": 1,
+      "tool": "search_filings",
+      "input": {
+       "query": "gross retention rate"
+      },
+      "shown": [
+       "RPD_DEF14A_2026#proxy#074",
+       "RPD_DEF14A_2026#proxy#076",
+       "RPD_DEF14A_2026#proxy#032",
+       "RPD_10Q_Q3FY2025#partI-item1#029",
+       "RPD_10K_FY2024#item8#038"
+      ],
+      "refs": [
+       "RPD_DEF14A_2026#proxy#074",
+       "RPD_DEF14A_2026#proxy#076",
+       "RPD_DEF14A_2026#proxy#032",
+       "RPD_10Q_Q3FY2025#partI-item1#029",
+       "RPD_10K_FY2024#item8#038"
+      ],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "net retention rate"
+      },
+      "shown": [
+       "RPD_DEF14A_2026#proxy#055",
+       "RPD_10Q_Q1FY2026#partI-item1#030",
+       "RPD_10Q_Q2FY2025#partI-item1#028",
+       "RPD_10K_FY2025#item8#055"
+      ],
+      "refs": [
+       "RPD_DEF14A_2026#proxy#055",
+       "RPD_DEF14A_2026#proxy#032",
+       "RPD_10Q_Q1FY2026#partI-item1#030",
+       "RPD_10Q_Q2FY2025#partI-item1#028",
+       "RPD_10K_FY2025#item8#055"
+      ],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "dollar-based net retention rate"
+      },
+      "shown": [
+       "RPD_10K_FY2025#item8#025",
+       "RPD_10K_FY2024#item8#024",
+       "RPD_10K_FY2025#item1a#032",
+       "RPD_10K_FY2024#item1a#033"
+      ],
+      "refs": [
+       "RPD_10K_FY2025#item8#025",
+       "RPD_10K_FY2024#item8#024",
+       "RPD_10K_FY2025#item1a#032",
+       "RPD_10K_FY2024#item1a#033",
+       "RPD_DEF14A_2026#proxy#055"
+      ],
+      "error": false
+     },
+     {
+      "turn": 3,
+      "tool": "search_filings",
+      "input": {
+       "query": "retention rate existing customers renew",
+       "topics": "business,mdna"
+      },
+      "shown": [],
+      "refs": [],
+      "error": true
+     },
+     {
+      "turn": 4,
+      "tool": "search_filings",
+      "input": {
+       "query": "retention rate existing customers renewals",
+       "topics": "business"
+      },
+      "shown": [
+       "RPD_10K_FY2024#item1#006",
+       "RPD_10K_FY2025#item1#008",
+       "RPD_10K_FY2025#item1a#005",
+       "RPD_10K_FY2025#item1#007",
+       "RPD_10K_FY2024#item1a#009"
+      ],
+      "refs": [
+       "RPD_10K_FY2024#item1#006",
+       "RPD_10K_FY2025#item1#008",
+       "RPD_10K_FY2025#item1a#005",
+       "RPD_10K_FY2025#item1#007",
+       "RPD_10K_FY2024#item1a#009"
+      ],
+      "error": false
+     }
+    ]
+   },
+   "hybrid": {
+    "escalated": true,
+    "pipeline_status": "not_found",
+    "pipeline_seconds": 3.3,
+    "agent_status": "not_found",
+    "agent_seconds": 11.5,
+    "used": "agent"
+   },
+   "id": "RPD:na_gross_retention",
+   "grade": "abstain",
+   "expected": {
+    "not_found": true,
+    "text": "Not disclosed in the filings."
+   },
+   "golden_verified": "claude-draft",
+   "correct": true,
+   "supported": null,
+   "judge_reason": "",
+   "value_in_context": null
+  },
+  {
+   "qid": "rev_arr",
+   "ticker": "BILL",
+   "question": "Does the company disclose annualized recurring revenue (ARR)? If so, what was ARR as of the most recent period disclosed?",
+   "category": "Revenue",
+   "status": "not_found",
+   "model_status": "not_found",
+   "answer": "The passages reviewed (BILL's Key Business Metrics sections in the FY2026 and FY2025 10-Ks, plus market risk and debt disclosures) do not mention 'annualized recurring revenue' or 'ARR' as a disclosed metric. BILL instead discloses metrics such as Businesses Using Our Solutions, Total Payment Volume, Transactions Processed, and Net Dollar-Based Retention Rate, but no ARR figure appears in the searched filings.",
+   "value": "",
+   "parsed_value": null,
+   "unit": "",
+   "period": "",
+   "confidence": "medium",
+   "citations": [
+    {
+     "chunk_id": "BILL_10K_FY2026#item7#007",
+     "quote": "Businesses using our solutions (1) | 479,300 | 493,800 | 474,600 | (3)% | 4%",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1786352/000162828026058238/bill-20260630.htm",
+     "doc_id": "BILL_10K_FY2026",
+     "section": "Item 7. MANAGEMENT\u2019S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATI"
+    }
+   ],
+   "citations_verified": 1,
+   "retrieved": [
+    "BILL_10K_FY2025#item7#003",
+    "BILL_10K_FY2026#item7#003",
+    "BILL_10K_FY2025#item7a#001",
+    "BILL_10K_FY2026#item7a#001",
+    "BILL_10K_FY2026#item8#046",
+    "BILL_10K_FY2026#item7#007",
+    "BILL_10K_FY2026#item1#012",
+    "BILL_10K_FY2026#item7#006",
+    "BILL_10K_FY2025#item7#007",
+    "BILL_10K_FY2026#item7#008"
+   ],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": null,
+   "expand": null,
+   "seconds": 11.9,
+   "error": null,
+   "mode": "hybrid",
+   "agent": {
+    "model_calls": 3,
+    "tool_calls": 2,
+    "tokens": 23558,
+    "usd": 0.038274,
+    "stop": "model_done",
+    "repairs": 0,
+    "cited_unseen": [],
+    "trace": [
+     {
+      "turn": 1,
+      "tool": "search_filings",
+      "input": {
+       "query": "annualized recurring revenue ARR",
+       "forms": [
+        "10-K",
+        "8-K"
+       ]
+      },
+      "shown": [
+       "BILL_10K_FY2025#item7#003",
+       "BILL_10K_FY2026#item7#003",
+       "BILL_10K_FY2025#item7a#001",
+       "BILL_10K_FY2026#item7a#001",
+       "BILL_10K_FY2026#item8#046"
+      ],
+      "refs": [
+       "BILL_10K_FY2025#item7#003",
+       "BILL_10K_FY2026#item7#003",
+       "BILL_10K_FY2025#item7a#001",
+       "BILL_10K_FY2026#item7a#001",
+       "BILL_10K_FY2026#item8#046"
+      ],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "total payment volume key business metrics annualized",
+       "forms": [
+        "10-K",
+        "8-K"
+       ],
+       "periods": [
+        "FY2026"
+       ]
+      },
+      "shown": [
+       "BILL_10K_FY2026#item7#007",
+       "BILL_10K_FY2026#item1#012",
+       "BILL_10K_FY2026#item7#006",
+       "BILL_10K_FY2025#item7#007",
+       "BILL_10K_FY2026#item7#008"
+      ],
+      "refs": [
+       "BILL_10K_FY2026#item7#007",
+       "BILL_10K_FY2026#item1#012",
+       "BILL_10K_FY2026#item7#006",
+       "BILL_10K_FY2025#item7#007",
+       "BILL_10K_FY2026#item7#008"
+      ],
+      "error": false
+     }
+    ]
+   },
+   "hybrid": {
+    "escalated": true,
+    "pipeline_status": "not_found",
+    "pipeline_seconds": 4.0,
+    "agent_status": "not_found",
+    "agent_seconds": 7.9,
+    "used": "agent"
+   },
+   "id": "BILL:rev_arr",
+   "grade": "abstain",
+   "expected": {
+    "not_found": true,
+    "text": "BILL does not disclose annualized recurring revenue (ARR) in any of the filings. Related metrics it does disclose: core revenue (subscription + transaction fees) of $1,504.7M for FY2026 and $400.5M for Q4 FY2026; net dollar-based retention rate of 95% for FY2026; businesses using solutions (479,300), TPV ($371.3B FY2026) and transactions processed (139.4M FY2026). The 10-K only says repeat transactions are 'an important contributor to our recurring revenue'. A correct answer states that ARR is not disclosed (may mention these related metrics); any ARR dollar figure is wrong."
+   },
+   "golden_verified": "claude-draft",
+   "correct": true,
+   "supported": null,
+   "judge_reason": "",
+   "value_in_context": null
+  },
+  {
+   "qid": "rev_international",
+   "ticker": "BILL",
+   "question": "What share of total revenue came from customers outside the United States in the most recent fiscal year?",
+   "category": "Revenue",
+   "status": "not_found",
+   "model_status": "not_found",
+   "answer": "The provided passages from BILL Holdings' FY2026 10-K do not contain a geographic breakdown of revenue (e.g., U.S. vs. international customers). The filings reviewed discuss international regulatory exposure (Canada, UK, EU) but do not disclose the percentage of total revenue derived from customers outside the United States for FY2026.",
+   "value": "",
+   "parsed_value": null,
+   "unit": "percent",
+   "period": "FY2026 (ended 2026-06-30)",
+   "confidence": "low",
+   "citations": [],
+   "citations_verified": 0,
+   "retrieved": [
+    "BILL_10K_FY2026#item1a#081",
+    "BILL_10K_FY2025#item1a#080",
+    "BILL_10K_FY2026#item1a#072",
+    "BILL_10K_FY2026#item8#001",
+    "BILL_10K_FY2026#cover#000",
+    "BILL_10K_FY2026#item1#019",
+    "BILL_10K_FY2025#item8#001",
+    "BILL_10K_FY2026#item1a#082",
+    "BILL_10K_FY2026#item1#016",
+    "BILL_10K_FY2025#item7#001"
+   ],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": null,
+   "expand": null,
+   "seconds": 11.7,
+   "error": null,
+   "mode": "hybrid",
+   "agent": {
+    "model_calls": 6,
+    "tool_calls": 5,
+    "tokens": 50282,
+    "usd": 0.041413,
+    "stop": "step_limit",
+    "repairs": 0,
+    "cited_unseen": [],
+    "trace": [
+     {
+      "turn": 1,
+      "tool": "list_filings",
+      "input": {},
+      "shown": [],
+      "refs": [],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "revenue outside the United States",
+       "forms": [
+        "10-K"
+       ],
+       "periods": [
+        "FY2026"
+       ]
+      },
+      "shown": [
+       "BILL_10K_FY2026#item1a#081",
+       "BILL_10K_FY2025#item1a#080",
+       "BILL_10K_FY2026#item1a#072",
+       "BILL_10K_FY2026#item8#001",
+       "BILL_10K_FY2026#cover#000"
+      ],
+      "refs": [
+       "BILL_10K_FY2026#item1a#081",
+       "BILL_10K_FY2025#item1a#080",
+       "BILL_10K_FY2026#item1a#072",
+       "BILL_10K_FY2026#item8#001",
+       "BILL_10K_FY2026#cover#000"
+      ],
+      "error": false
+     },
+     {
+      "turn": 3,
+      "tool": "search_filings",
+      "input": {
+       "query": "geographic information revenue based on billing address customers located outside the United States",
+       "forms": [
+        "10-K"
+       ],
+       "periods": [
+        "FY2026"
+       ]
+      },
+      "shown": [
+       "BILL_10K_FY2026#item1#019"
+      ],
+      "refs": [
+       "BILL_10K_FY2026#item1a#081",
+       "BILL_10K_FY2026#item1a#072",
+       "BILL_10K_FY2025#item1a#080",
+       "BILL_10K_FY2026#item1#019",
+       "BILL_10K_FY2026#cover#000"
+      ],
+      "error": false
+     },
+     {
+      "turn": 4,
+      "tool": "search_filings",
+      "input": {
+       "query": "revenue by geography United States international",
+       "forms": [
+        "10-K"
+       ],
+       "periods": [
+        "FY2026"
+       ],
+       "topics": [
+        "financials"
+       ]
+      },
+      "shown": [
+       "BILL_10K_FY2025#item8#001",
+       "BILL_10K_FY2026#item1a#082"
+      ],
+      "refs": [
+       "BILL_10K_FY2026#item8#001",
+       "BILL_10K_FY2025#item8#001",
+       "BILL_10K_FY2026#item1a#082",
+       "BILL_10K_FY2026#item1a#072",
+       "BILL_10K_FY2026#item1a#081"
+      ],
+      "error": false
+     },
+     {
+      "turn": 5,
+      "tool": "search_filings",
+      "input": {
+       "query": "substantially all of our revenue is generated from customers located in the United States",
+       "forms": [
+        "10-K"
+       ],
+       "periods": [
+        "FY2026"
+       ]
+      },
+      "shown": [
+       "BILL_10K_FY2026#item1#016",
+       "BILL_10K_FY2025#item7#001"
+      ],
+      "refs": [
+       "BILL_10K_FY2026#item1a#081",
+       "BILL_10K_FY2026#item1a#072",
+       "BILL_10K_FY2026#item1#019",
+       "BILL_10K_FY2026#item1#016",
+       "BILL_10K_FY2025#item7#001"
+      ],
+      "error": false
+     }
+    ]
+   },
+   "hybrid": {
+    "escalated": true,
+    "pipeline_status": "not_found",
+    "pipeline_seconds": 2.2,
+    "agent_status": "not_found",
+    "agent_seconds": 9.5,
+    "used": "agent"
+   },
+   "id": "BILL:rev_international",
+   "grade": "numeric",
+   "expected": {
+    "value": 2.0,
+    "unit": "percent",
+    "period": "FY2026 (year ended 2026-06-30)",
+    "text": "Approximately 2% of consolidated total revenue came from external customers outside the U.S. in FY2026 (same ~2% in FY2025 and FY2024)."
+   },
+   "golden_verified": "claude-draft",
+   "correct": false,
+   "supported": null,
+   "judge_reason": "",
+   "value_in_context": null
+  },
+  {
+   "qid": "ma_recent",
+   "ticker": "BILL",
+   "question": "What acquisitions did the company complete during the two most recent fiscal years, and what was the purchase consideration for each?",
+   "category": "M&A",
+   "status": "answered",
+   "model_status": "answered",
+   "answer": "Based on BILL's FY2026 10-K cash flow statements, the company did not complete any business acquisitions during fiscal years 2025 or 2026. The cash flow statement shows '$0' (shown as '\u2014') for 'Cash paid for acquisition, net of acquired cash and cash equivalents' in both FY2026 and FY2025 (this line item appeared only for FY2023, at $28.9 million). Consistent with this, goodwill remained flat at $2.4 billion as of both June 30, 2026 and June 30, 2025, indicating no new acquisitions were recorded in either of the two most recent fiscal years.",
+   "value": "0",
+   "parsed_value": 0.0,
+   "unit": "USD",
+   "period": "FY2026 and FY2025",
+   "confidence": "medium",
+   "citations": [
+    {
+     "chunk_id": "BILL_10K_FY2025#item8#011",
+     "quote": "Cash paid for acquisition, net of acquired cash and cash equivalents | \u2014 | \u2014 | (28,902)",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1786352/000178635225000037/bill-20250630.htm",
+     "doc_id": "BILL_10K_FY2025",
+     "section": "Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA"
+    },
+    {
+     "chunk_id": "BILL_10K_FY2026#item8#045",
+     "quote": "Goodwill, which is primarily attributable to expected synergies from acquisitions and is not deductible for U.S. federal and state income tax purposes, consisted of $ 2.4 billion as of each of June 30, 2026 and 2025.",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1786352/000162828026058238/bill-20260630.htm",
+     "doc_id": "BILL_10K_FY2026",
+     "section": "Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA"
+    }
+   ],
+   "citations_verified": 2,
+   "retrieved": [
+    "BILL_10K_FY2026#item8#017",
+    "BILL_10K_FY2025#item8#009",
+    "BILL_10K_FY2026#item8#060",
+    "BILL_10K_FY2026#item8#030",
+    "BILL_10K_FY2026#item8#050",
+    "BILL_10K_FY2025#item8#025",
+    "BILL_10K_FY2026#item8#025",
+    "BILL_10K_FY2025#item8#024",
+    "BILL_10K_FY2026#item8#024",
+    "BILL_10K_FY2026#item8#045",
+    "BILL_10K_FY2026#item7#020",
+    "BILL_10K_FY2026#item8#067",
+    "BILL_10K_FY2026#item8#065",
+    "BILL_10K_FY2026#item8#043",
+    "BILL_10K_FY2026#item8#011",
+    "BILL_10K_FY2025#item8#011",
+    "BILL_10K_FY2026#item7#027",
+    "BILL_10K_FY2026#item8#013",
+    "BILL_10K_FY2026#item8#012"
+   ],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": null,
+   "expand": null,
+   "seconds": 15.1,
+   "error": null,
+   "mode": "hybrid",
+   "agent": {
+    "model_calls": 5,
+    "tool_calls": 5,
+    "tokens": 58932,
+    "usd": 0.071288,
+    "stop": "model_done",
+    "repairs": 0,
+    "cited_unseen": [],
+    "trace": [
+     {
+      "turn": 1,
+      "tool": "list_filings",
+      "input": {},
+      "shown": [],
+      "refs": [],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "acquisition purchase consideration business combination",
+       "forms": [
+        "10-K"
+       ],
+       "periods": [
+        "FY2026"
+       ],
+       "topics": [
+        "financials"
+       ]
+      },
+      "shown": [
+       "BILL_10K_FY2026#item8#017",
+       "BILL_10K_FY2025#item8#009",
+       "BILL_10K_FY2026#item8#060",
+       "BILL_10K_FY2026#item8#030",
+       "BILL_10K_FY2026#item8#050"
+      ],
+      "refs": [
+       "BILL_10K_FY2026#item8#017",
+       "BILL_10K_FY2025#item8#009",
+       "BILL_10K_FY2026#item8#060",
+       "BILL_10K_FY2026#item8#030",
+       "BILL_10K_FY2026#item8#050"
+      ],
+      "error": false
+     },
+     {
+      "turn": 3,
+      "tool": "search_filings",
+      "input": {
+       "query": "fair value of total consideration transferred acquisition goodwill intangible assets acquired",
+       "forms": [
+        "10-K"
+       ],
+       "periods": [
+        "FY2026",
+        "FY2025"
+       ]
+      },
+      "shown": [
+       "BILL_10K_FY2025#item8#025",
+       "BILL_10K_FY2026#item8#025",
+       "BILL_10K_FY2025#item8#024",
+       "BILL_10K_FY2026#item8#024",
+       "BILL_10K_FY2026#item8#045"
+      ],
+      "refs": [
+       "BILL_10K_FY2025#item8#025",
+       "BILL_10K_FY2026#item8#025",
+       "BILL_10K_FY2025#item8#024",
+       "BILL_10K_FY2026#item8#024",
+       "BILL_10K_FY2026#item8#045"
+      ],
+      "error": false
+     },
+     {
+      "turn": 3,
+      "tool": "search_filings",
+      "input": {
+       "query": "during fiscal year the Company acquired",
+       "forms": [
+        "10-K"
+       ],
+       "periods": [
+        "FY2026"
+       ]
+      },
+      "shown": [
+       "BILL_10K_FY2026#item7#020",
+       "BILL_10K_FY2026#item8#067",
+       "BILL_10K_FY2026#item8#065",
+       "BILL_10K_FY2026#item8#043"
+      ],
+      "refs": [
+       "BILL_10K_FY2026#item7#020",
+       "BILL_10K_FY2026#item8#024",
+       "BILL_10K_FY2026#item8#067",
+       "BILL_10K_FY2026#item8#065",
+       "BILL_10K_FY2026#item8#043"
+      ],
+      "error": false
+     },
+     {
+      "turn": 4,
+      "tool": "search_filings",
+      "input": {
+       "query": "cash paid for acquisition net of cash acquired investing activities",
+       "forms": [
+        "10-K"
+       ],
+       "periods": [
+        "FY2026"
+       ],
+       "topics": [
+        "financials"
+       ]
+      },
+      "shown": [
+       "BILL_10K_FY2026#item8#011",
+       "BILL_10K_FY2025#item8#011",
+       "BILL_10K_FY2026#item7#027",
+       "BILL_10K_FY2026#item8#013",
+       "BILL_10K_FY2026#item8#012"
+      ],
+      "refs": [
+       "BILL_10K_FY2026#item8#011",
+       "BILL_10K_FY2025#item8#011",
+       "BILL_10K_FY2026#item7#027",
+       "BILL_10K_FY2026#item8#013",
+       "BILL_10K_FY2026#item8#012"
+      ],
+      "error": false
+     }
+    ]
+   },
+   "hybrid": {
+    "escalated": true,
+    "pipeline_status": "not_found",
+    "pipeline_seconds": 3.0,
+    "agent_status": "answered",
+    "agent_seconds": 12.1,
+    "used": "agent"
+   },
+   "id": "BILL:ma_recent",
+   "grade": "judged",
+   "expected": {
+    "text": "None. BILL did not complete any business acquisitions in FY2025 or FY2026: goodwill was unchanged at $2.4 billion at June 30, 2024, 2025 and 2026, the cash flow statements show no cash paid for acquisitions in either year (the last such outflow, $28.9M, was in FY2023), and acquisition and integration-related expenses were zero. The most recent acquisition cited is Finmark Financial, Inc. (completed November 2022, fiscal 2023). The only related item is a $2.9M purchase of intangible assets in FY2025, which is not a business combination. MUST include: no acquisitions completed in FY2025-FY2026 (an answer that no acquisitions are disclosed for the period is acceptable). WRONG: listing Finmark, Regpack, Invoice2go or Divvy as FY2025/FY2026 acquisitions or inventing consideration amounts. A not_found answer is also acceptable: the filings imply 'none' without stating it."
+   },
+   "golden_verified": "claude-draft",
+   "correct": true,
+   "supported": "yes",
+   "judge_reason": "Answer matches expected (no acquisitions in FY2025/FY2026), and quotes back the zero cash paid and flat goodwill claims.",
+   "value_in_context": null
+  },
+  {
+   "qid": "rev_nrr",
+   "ticker": "RPD",
+   "question": "Does the company disclose a net revenue retention or net dollar-based retention rate? If so, what was it for the most recent period disclosed?",
+   "category": "Revenue",
+   "status": "not_found",
+   "model_status": "not_found",
+   "answer": "No disclosure of a net revenue retention or net dollar-based retention rate was found in Rapid7's recent filings (10-K FY2024, 10-K FY2025, 10-Q Q1/Q2 FY2026, or DEF 14A 2026). The company's key operating metrics disclosed in its MD&A are Annualized Recurring Revenue (ARR), ARR growth, Number of Customers, and ARR per Customer, not a net/dollar-based retention rate.",
+   "value": "",
+   "parsed_value": null,
+   "unit": "percent",
+   "period": "",
+   "confidence": "medium",
+   "citations": [
+    {
+     "chunk_id": "RPD_10Q_Q2FY2026#partI-item2#019",
+     "quote": "Annualized Recurring Revenue and Growth. ARR is defined as the annual value of all recurring revenue related to active contracts as of the last day of the period.",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000044/rp-20260630.htm",
+     "doc_id": "RPD_10Q_Q2FY2026",
+     "section": "Item 2. Management\u2019s Discussion and Analysis of Financial Condition and Results of Operati"
+    }
+   ],
+   "citations_verified": 1,
+   "retrieved": [
+    "RPD_10Q_Q2FY2026#partI-item2#019",
+    "RPD_10Q_Q2FY2026#partI-item1#007",
+    "RPD_10Q_Q3FY2025#partI-item2#016",
+    "RPD_10Q_Q2FY2026#partI-item1#029",
+    "RPD_10Q_Q2FY2026#partI-item1#035",
+    "RPD_10K_FY2024#item1a#019",
+    "RPD_10K_FY2025#item1a#018",
+    "RPD_10K_FY2025#item7#008",
+    "RPD_10K_FY2024#item7#017",
+    "RPD_10K_FY2024#item7#005",
+    "RPD_10K_FY2025#item8#025",
+    "RPD_10K_FY2024#item8#024",
+    "RPD_10K_FY2025#item1a#032",
+    "RPD_10K_FY2024#item1a#033",
+    "RPD_DEF14A_2026#proxy#055",
+    "RPD_DEF14A_2026#proxy#032",
+    "RPD_10Q_Q1FY2026#partI-item1#030",
+    "RPD_10Q_Q2FY2025#partI-item1#028",
+    "RPD_10K_FY2025#item8#055"
+   ],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": null,
+   "expand": null,
+   "seconds": 10.4,
+   "error": null,
+   "mode": "hybrid",
+   "agent": {
+    "model_calls": 4,
+    "tool_calls": 4,
+    "tokens": 47190,
+    "usd": 0.055361,
+    "stop": "model_done",
+    "repairs": 0,
+    "cited_unseen": [],
+    "trace": [
+     {
+      "turn": 1,
+      "tool": "search_filings",
+      "input": {
+       "query": "net revenue retention rate",
+       "forms": [
+        "10-Q",
+        "8-K"
+       ],
+       "periods": [
+        "Q2 FY2026"
+       ]
+      },
+      "shown": [
+       "RPD_10Q_Q2FY2026#partI-item2#019",
+       "RPD_10Q_Q2FY2026#partI-item1#007",
+       "RPD_10Q_Q3FY2025#partI-item2#016",
+       "RPD_10Q_Q2FY2026#partI-item1#029",
+       "RPD_10Q_Q2FY2026#partI-item1#035"
+      ],
+      "refs": [
+       "RPD_10Q_Q2FY2026#partI-item2#019",
+       "RPD_10Q_Q2FY2026#partI-item1#007",
+       "RPD_10Q_Q3FY2025#partI-item2#016",
+       "RPD_10Q_Q2FY2026#partI-item1#029",
+       "RPD_10Q_Q2FY2026#partI-item1#035"
+      ],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "net revenue retention rate percentage customers",
+       "forms": [
+        "10-K"
+       ]
+      },
+      "shown": [
+       "RPD_10K_FY2024#item1a#019",
+       "RPD_10K_FY2025#item1a#018",
+       "RPD_10K_FY2025#item7#008",
+       "RPD_10K_FY2024#item7#017",
+       "RPD_10K_FY2024#item7#005"
+      ],
+      "refs": [
+       "RPD_10K_FY2024#item1a#019",
+       "RPD_10K_FY2025#item1a#018",
+       "RPD_10K_FY2025#item7#008",
+       "RPD_10K_FY2024#item7#017",
+       "RPD_10K_FY2024#item7#005"
+      ],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "dollar-based net retention rate"
+      },
+      "shown": [
+       "RPD_10K_FY2025#item8#025",
+       "RPD_10K_FY2024#item8#024",
+       "RPD_10K_FY2025#item1a#032",
+       "RPD_10K_FY2024#item1a#033",
+       "RPD_DEF14A_2026#proxy#055"
+      ],
+      "refs": [
+       "RPD_10K_FY2025#item8#025",
+       "RPD_10K_FY2024#item8#024",
+       "RPD_10K_FY2025#item1a#032",
+       "RPD_10K_FY2024#item1a#033",
+       "RPD_DEF14A_2026#proxy#055"
+      ],
+      "error": false
+     },
+     {
+      "turn": 3,
+      "tool": "search_filings",
+      "input": {
+       "query": "net retention rate was"
+      },
+      "shown": [
+       "RPD_DEF14A_2026#proxy#032",
+       "RPD_10Q_Q1FY2026#partI-item1#030",
+       "RPD_10Q_Q2FY2025#partI-item1#028",
+       "RPD_10K_FY2025#item8#055"
+      ],
+      "refs": [
+       "RPD_DEF14A_2026#proxy#055",
+       "RPD_DEF14A_2026#proxy#032",
+       "RPD_10Q_Q1FY2026#partI-item1#030",
+       "RPD_10Q_Q2FY2025#partI-item1#028",
+       "RPD_10K_FY2025#item8#055"
+      ],
+      "error": false
+     }
+    ]
+   },
+   "hybrid": {
+    "escalated": true,
+    "pipeline_status": "not_found",
+    "pipeline_seconds": 1.8,
+    "agent_status": "not_found",
+    "agent_seconds": 8.6,
+    "used": "agent"
+   },
+   "id": "RPD:rev_nrr",
+   "grade": "abstain",
+   "expected": {
+    "not_found": true,
+    "text": "Rapid7 does not disclose a net revenue retention or net dollar-based retention rate in any of the filings. Its disclosed key metrics are ARR ($824.0M at June 30, 2026, -2.0% YoY), number of customers (11,772) and ARR per customer ($70.0K). The 10-K only discusses renewal risk qualitatively (customers have no obligation to renew; renewal rates may decline or fluctuate) and lists strengthening the customer renewal rate as a strategy, without giving a rate. A correct answer says no NRR/NDR is disclosed."
+   },
+   "golden_verified": "claude-draft",
+   "correct": true,
+   "supported": null,
+   "judge_reason": "",
+   "value_in_context": null
+  },
+  {
+   "qid": "comp_sayonpay",
+   "ticker": "RPD",
+   "question": "What percentage of votes cast supported the most recent say-on-pay advisory vote disclosed?",
+   "category": "Compensation",
+   "status": "answered",
+   "model_status": "answered",
+   "answer": "The most recent say-on-pay advisory vote disclosed in Rapid7's latest proxy statement (for the 2025 Annual Meeting, covering 2024 executive compensation) resulted in approximately 91% of votes cast in favor.",
+   "value": "91",
+   "parsed_value": 91.0,
+   "unit": "percent",
+   "period": "2025 Annual Meeting (vote on fiscal 2024 named executive officer compensation), as disclosed in RPD_DEF14A_2026",
+   "confidence": "high",
+   "citations": [
+    {
+     "chunk_id": "RPD_DEF14A_2026#proxy#057",
+     "quote": "At our 2025 Annual Meeting, 91% of our stockholders approved, on an advisory basis, the compensation of our named executive officers.",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000019/rp-20260421.htm",
+     "doc_id": "RPD_DEF14A_2026",
+     "section": "proxy"
+    }
+   ],
+   "citations_verified": 1,
+   "retrieved": [
+    "RPD_DEF14A_2026#proxy#044",
+    "RPD_DEF14A_2026#proxy#043",
+    "RPD_DEF14A_2026#proxy#002",
+    "RPD_DEF14A_2026#proxy#017",
+    "RPD_DEF14A_2026#proxy#012",
+    "RPD_DEF14A_2026#proxy#008",
+    "RPD_DEF14A_2026#proxy#013",
+    "RPD_DEF14A_2026#proxy#010",
+    "RPD_DEF14A_2026#proxy#001",
+    "RPD_DEF14A_2026#proxy#009",
+    "RPD_DEF14A_2026#proxy#053",
+    "RPD_DEF14A_2026#proxy#057",
+    "RPD_DEF14A_2026#proxy#101",
+    "RPD_DEF14A_2026#proxy#104",
+    "RPD_10K_FY2024#item8#031"
+   ],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": null,
+   "expand": null,
+   "seconds": 15.3,
+   "error": null,
+   "mode": "hybrid",
+   "agent": {
+    "model_calls": 5,
+    "tool_calls": 6,
+    "tokens": 56111,
+    "usd": 0.053058,
+    "stop": "model_done",
+    "repairs": 0,
+    "cited_unseen": [],
+    "trace": [
+     {
+      "turn": 1,
+      "tool": "search_filings",
+      "input": {
+       "query": "say-on-pay advisory vote results approved compensation",
+       "forms": [
+        "DEF 14A"
+       ]
+      },
+      "shown": [
+       "RPD_DEF14A_2026#proxy#044",
+       "RPD_DEF14A_2026#proxy#043",
+       "RPD_DEF14A_2026#proxy#002",
+       "RPD_DEF14A_2026#proxy#017",
+       "RPD_DEF14A_2026#proxy#012"
+      ],
+      "refs": [
+       "RPD_DEF14A_2026#proxy#044",
+       "RPD_DEF14A_2026#proxy#043",
+       "RPD_DEF14A_2026#proxy#002",
+       "RPD_DEF14A_2026#proxy#017",
+       "RPD_DEF14A_2026#proxy#012"
+      ],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "stockholders voted in favor of our say-on-pay approximately % of votes",
+       "forms": [
+        "DEF 14A"
+       ]
+      },
+      "shown": [
+       "RPD_DEF14A_2026#proxy#008",
+       "RPD_DEF14A_2026#proxy#013",
+       "RPD_DEF14A_2026#proxy#010"
+      ],
+      "refs": [
+       "RPD_DEF14A_2026#proxy#044",
+       "RPD_DEF14A_2026#proxy#012",
+       "RPD_DEF14A_2026#proxy#008",
+       "RPD_DEF14A_2026#proxy#013",
+       "RPD_DEF14A_2026#proxy#010"
+      ],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "2025 Annual Meeting results say-on-pay support"
+      },
+      "shown": [
+       "RPD_DEF14A_2026#proxy#001",
+       "RPD_DEF14A_2026#proxy#009"
+      ],
+      "refs": [
+       "RPD_DEF14A_2026#proxy#044",
+       "RPD_DEF14A_2026#proxy#002",
+       "RPD_DEF14A_2026#proxy#001",
+       "RPD_DEF14A_2026#proxy#009",
+       "RPD_DEF14A_2026#proxy#010"
+      ],
+      "error": false
+     },
+     {
+      "turn": 3,
+      "tool": "search_filings",
+      "input": {
+       "query": "our stockholders approved the compensation of our named executive officers with approximately",
+       "forms": [
+        "DEF 14A"
+       ],
+       "topics": [
+        "exec_comp"
+       ]
+      },
+      "shown": [
+       "RPD_DEF14A_2026#proxy#053",
+       "RPD_DEF14A_2026#proxy#057",
+       "RPD_DEF14A_2026#proxy#101"
+      ],
+      "refs": [
+       "RPD_DEF14A_2026#proxy#053",
+       "RPD_DEF14A_2026#proxy#044",
+       "RPD_DEF14A_2026#proxy#043",
+       "RPD_DEF14A_2026#proxy#057",
+       "RPD_DEF14A_2026#proxy#101"
+      ],
+      "error": false
+     },
+     {
+      "turn": 3,
+      "tool": "search_filings",
+      "input": {
+       "query": "Consideration of 2024 Say-on-Pay Vote Compensation Discussion and Analysis"
+      },
+      "shown": [
+       "RPD_DEF14A_2026#proxy#104",
+       "RPD_10K_FY2024#item8#031"
+      ],
+      "refs": [
+       "RPD_DEF14A_2026#proxy#044",
+       "RPD_DEF14A_2026#proxy#104",
+       "RPD_DEF14A_2026#proxy#002",
+       "RPD_10K_FY2024#item8#031",
+       "RPD_DEF14A_2026#proxy#008"
+      ],
+      "error": false
+     },
+     {
+      "turn": 4,
+      "tool": "get_chunk",
+      "input": {
+       "chunk_id": "RPD_DEF14A_2026#proxy#057",
+       "neighbors": 0
+      },
+      "shown": [],
+      "refs": [
+       "RPD_DEF14A_2026#proxy#057"
+      ],
+      "error": false
+     }
+    ]
+   },
+   "hybrid": {
+    "escalated": true,
+    "pipeline_status": "not_found",
+    "pipeline_seconds": 3.9,
+    "agent_status": "answered",
+    "agent_seconds": 11.4,
+    "used": "agent"
+   },
+   "id": "RPD:comp_sayonpay",
+   "grade": "judged",
+   "expected": {
+    "text": "At the 2025 Annual Meeting, 91% of stockholders approved the say-on-pay advisory vote on named executive officer compensation. MUST include: ~91% and that it refers to the 2025 annual meeting vote. (The proxy phrases it as '91% of our stockholders approved'.)",
+    "value": 91,
+    "unit": "percent",
+    "period": "2025 Annual Meeting"
+   },
+   "golden_verified": "claude-draft",
+   "correct": true,
+   "supported": "yes",
+   "judge_reason": "Matches expected 91% at 2025 Annual Meeting; quote directly supports it.",
+   "value_in_context": null
+  },
+  {
+   "qid": "cap_buyback_auth",
+   "ticker": "RPD",
+   "question": "What share repurchase authorizations has the board approved, and how much remained available as of the most recent period disclosed?",
+   "category": "Capital allocation",
+   "status": "not_found",
+   "model_status": "not_found",
+   "answer": "The passages reviewed (RPD 10-Q Q2 FY2026, Q1 FY2026, Q3 FY2025, Q2 FY2025 and the FY2024/FY2025 10-Ks, plus the 2026 proxy) contain no disclosure of a board-approved share repurchase authorization or a dollar amount remaining available. In fact, the most recent 10-Q explicitly reports no issuer share repurchases under Item 2 ('(c) Issuer Purchases of Equity Securities: None'), and the only repurchase-related items found relate to convertible note repurchases and incidental repurchases of shares issued in acquisitions, not an open-market buyback program.",
+   "value": "",
+   "parsed_value": null,
+   "unit": "",
+   "period": "Q2 FY2026 (quarter ended June 30, 2026)",
+   "confidence": "medium",
+   "citations": [
+    {
+     "chunk_id": "RPD_10Q_Q2FY2026#partII-item2#000",
+     "quote": "(c) Issuer Purchases of Equity Securities\nNone.",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000044/rp-20260630.htm",
+     "doc_id": "RPD_10Q_Q2FY2026",
+     "section": "Item 2. Unregistered Sales of Equity Securities and Use of Proceeds."
+    }
+   ],
+   "citations_verified": 1,
+   "retrieved": [
+    "RPD_10Q_Q2FY2026#partI-item1#025",
+    "RPD_10Q_Q2FY2026#partI-item1#017",
+    "RPD_10Q_Q2FY2025#partI-item2#022",
+    "RPD_10Q_Q3FY2025#partI-item2#020",
+    "RPD_10Q_Q1FY2026#partI-item1#015",
+    "RPD_10Q_Q2FY2026#partI-item1#001",
+    "RPD_10Q_Q3FY2025#partI-item2#031",
+    "RPD_10Q_Q2FY2026#partI-item1#031",
+    "RPD_10Q_Q2FY2026#partI-item2#029",
+    "RPD_10Q_Q2FY2026#partII-item2#000",
+    "RPD_10Q_Q1FY2026#partII-item2#000",
+    "RPD_10Q_Q2FY2025#partII-item2#000",
+    "RPD_10Q_Q3FY2025#partII-item2#000",
+    "RPD_10Q_Q2FY2026#partI-item1#005",
+    "RPD_10K_FY2024#item8#008",
+    "RPD_10K_FY2024#item8#045",
+    "RPD_10K_FY2025#item8#048",
+    "RPD_10K_FY2024#item8#039",
+    "RPD_10K_FY2025#item8#007",
+    "RPD_DEF14A_2026#proxy#113",
+    "RPD_DEF14A_2026#proxy#038",
+    "RPD_DEF14A_2026#proxy#111",
+    "RPD_DEF14A_2026#proxy#077",
+    "RPD_10K_FY2025#item9b#000",
+    "RPD_10Q_Q1FY2026#partII-item5#000",
+    "RPD_10Q_Q3FY2025#partII-item5#000",
+    "RPD_10Q_Q2FY2026#partII-item5#000",
+    "RPD_10Q_Q2FY2025#partII-item5#000"
+   ],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": null,
+   "expand": null,
+   "seconds": 15.7,
+   "error": null,
+   "mode": "hybrid",
+   "agent": {
+    "model_calls": 6,
+    "tool_calls": 6,
+    "tokens": 89809,
+    "usd": 0.079274,
+    "stop": "step_limit",
+    "repairs": 0,
+    "cited_unseen": [],
+    "trace": [
+     {
+      "turn": 1,
+      "tool": "search_filings",
+      "input": {
+       "query": "share repurchase program authorization remaining available",
+       "forms": [
+        "10-Q"
+       ],
+       "periods": [
+        "Q2 FY2026"
+       ]
+      },
+      "shown": [
+       "RPD_10Q_Q2FY2026#partI-item1#025",
+       "RPD_10Q_Q2FY2026#partI-item1#017",
+       "RPD_10Q_Q2FY2025#partI-item2#022",
+       "RPD_10Q_Q3FY2025#partI-item2#020",
+       "RPD_10Q_Q1FY2026#partI-item1#015"
+      ],
+      "refs": [
+       "RPD_10Q_Q2FY2026#partI-item1#025",
+       "RPD_10Q_Q2FY2026#partI-item1#017",
+       "RPD_10Q_Q2FY2025#partI-item2#022",
+       "RPD_10Q_Q3FY2025#partI-item2#020",
+       "RPD_10Q_Q1FY2026#partI-item1#015"
+      ],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "stock repurchase program board authorized $ million common stock",
+       "forms": [
+        "10-Q",
+        "8-K"
+       ],
+       "periods": [
+        "Q2 FY2026"
+       ]
+      },
+      "shown": [
+       "RPD_10Q_Q2FY2026#partI-item1#001",
+       "RPD_10Q_Q3FY2025#partI-item2#031",
+       "RPD_10Q_Q2FY2026#partI-item1#031",
+       "RPD_10Q_Q2FY2026#partI-item2#029"
+      ],
+      "refs": [
+       "RPD_10Q_Q2FY2026#partI-item1#017",
+       "RPD_10Q_Q2FY2026#partI-item1#001",
+       "RPD_10Q_Q3FY2025#partI-item2#031",
+       "RPD_10Q_Q2FY2026#partI-item1#031",
+       "RPD_10Q_Q2FY2026#partI-item2#029"
+      ],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "repurchases of common stock treasury stock issuer purchases of equity securities",
+       "forms": [
+        "10-Q"
+       ],
+       "periods": [
+        "Q2 FY2026"
+       ]
+      },
+      "shown": [
+       "RPD_10Q_Q2FY2026#partII-item2#000",
+       "RPD_10Q_Q1FY2026#partII-item2#000",
+       "RPD_10Q_Q2FY2025#partII-item2#000",
+       "RPD_10Q_Q3FY2025#partII-item2#000",
+       "RPD_10Q_Q2FY2026#partI-item1#005"
+      ],
+      "refs": [
+       "RPD_10Q_Q2FY2026#partII-item2#000",
+       "RPD_10Q_Q1FY2026#partII-item2#000",
+       "RPD_10Q_Q2FY2025#partII-item2#000",
+       "RPD_10Q_Q3FY2025#partII-item2#000",
+       "RPD_10Q_Q2FY2026#partI-item1#005"
+      ],
+      "error": false
+     },
+     {
+      "turn": 3,
+      "tool": "search_filings",
+      "input": {
+       "query": "stock repurchase program authorized board of directors $ million shares common stock repurchase",
+       "forms": [
+        "10-K"
+       ]
+      },
+      "shown": [
+       "RPD_10K_FY2024#item8#008",
+       "RPD_10K_FY2024#item8#045",
+       "RPD_10K_FY2025#item8#048",
+       "RPD_10K_FY2024#item8#039",
+       "RPD_10K_FY2025#item8#007"
+      ],
+      "refs": [
+       "RPD_10K_FY2024#item8#008",
+       "RPD_10K_FY2024#item8#045",
+       "RPD_10K_FY2025#item8#048",
+       "RPD_10K_FY2024#item8#039",
+       "RPD_10K_FY2025#item8#007"
+      ],
+      "error": false
+     },
+     {
+      "turn": 4,
+      "tool": "search_filings",
+      "input": {
+       "query": "share repurchase program up to $ million board approved"
+      },
+      "shown": [
+       "RPD_DEF14A_2026#proxy#113",
+       "RPD_DEF14A_2026#proxy#038",
+       "RPD_DEF14A_2026#proxy#111",
+       "RPD_DEF14A_2026#proxy#077"
+      ],
+      "refs": [
+       "RPD_DEF14A_2026#proxy#113",
+       "RPD_DEF14A_2026#proxy#038",
+       "RPD_DEF14A_2026#proxy#111",
+       "RPD_DEF14A_2026#proxy#077",
+       "RPD_10K_FY2024#item8#039"
+      ],
+      "error": false
+     },
+     {
+      "turn": 5,
+      "tool": "search_filings",
+      "input": {
+       "query": "repurchase program suspended terminated expired"
+      },
+      "shown": [
+       "RPD_10K_FY2025#item9b#000",
+       "RPD_10Q_Q1FY2026#partII-item5#000",
+       "RPD_10Q_Q3FY2025#partII-item5#000",
+       "RPD_10Q_Q2FY2026#partII-item5#000",
+       "RPD_10Q_Q2FY2025#partII-item5#000"
+      ],
+      "refs": [
+       "RPD_10K_FY2025#item9b#000",
+       "RPD_10Q_Q1FY2026#partII-item5#000",
+       "RPD_10Q_Q3FY2025#partII-item5#000",
+       "RPD_10Q_Q2FY2026#partII-item5#000",
+       "RPD_10Q_Q2FY2025#partII-item5#000"
+      ],
+      "error": false
+     }
+    ]
+   },
+   "hybrid": {
+    "escalated": true,
+    "pipeline_status": "not_found",
+    "pipeline_seconds": 2.4,
+    "agent_status": "not_found",
+    "agent_seconds": 13.3,
+    "used": "agent"
+   },
+   "id": "RPD:cap_buyback_auth",
+   "grade": "judged",
+   "expected": {
+    "text": "No share repurchase program or board repurchase authorization is disclosed in any of the filings, so no remaining authorization amount exists to report. Related facts: the FY2025 10-K Item 5 and the Q1/Q2 FY2026 10-Qs report 'None' for issuer purchases of equity securities; the FY2025 cash flow statement has no stock repurchase line; treasury stock was unchanged at 570,255 shares. The only 'repurchase' references concern convertible notes (e.g., the 2023 partial repurchase of 2025 Notes; holders' fundamental-change put rights). A correct answer states that no buyback authorization is disclosed / the company has no repurchase program. A not_found answer is also acceptable: the filings imply 'none' without stating it."
+   },
+   "golden_verified": "claude-draft",
+   "correct": true,
+   "supported": null,
+   "judge_reason": "",
+   "value_in_context": null
+  },
+  {
+   "qid": "cap_buyback_spend",
+   "ticker": "RPD",
+   "question": "How much cash did the company spend repurchasing its common stock in the most recent fiscal year, per the cash flow statement?",
+   "category": "Capital allocation",
+   "status": "not_found",
+   "model_status": "not_found",
+   "answer": "The FY2025 Consolidated Statements of Cash Flows for Rapid7 (year ended December 31, 2025) do not include a line item for open-market repurchases of common stock. The financing activities section lists only 'Taxes paid related to net share settlement of equity awards' of $3,020 thousand, which relates to tax withholding on equity award vesting rather than a share buyback program, and other items (debt repayment, acquisition payments, ESPP/option proceeds). No cash outflow for common stock repurchases appears in the FY2025 cash flow statement.",
+   "value": "0",
+   "parsed_value": 0.0,
+   "unit": "USD",
+   "period": "FY2025 (year ended December 31, 2025)",
+   "confidence": "medium",
+   "citations": [
+    {
+     "chunk_id": "RPD_10K_FY2025#item8#010",
+     "quote": "Taxes paid related to net share settlement of equity awards | (3,020) | (4,730) | (5,570)",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000008/rp-20251231.htm",
+     "doc_id": "RPD_10K_FY2025",
+     "section": "Item 8. Financial Statements and Supplementary Data."
+    },
+    {
+     "chunk_id": "RPD_10K_FY2025#item7#024",
+     "quote": "Financing activities used $45.5 million for the year ended December 31, 2025, which consisted primarily of $46.0 million of cash paid relating to the repayment of our 2025 convertible senior note, $4.1 million in cash paid relating to the earnout from our Noetic acquisition, and $3.0 million in withholding taxes paid for the net share settlement of equity awards, partially offset by cash provided by the purchase of stock by our employees through the employee stock purchase plan.",
+     "verified": true,
+     "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000008/rp-20251231.htm",
+     "doc_id": "RPD_10K_FY2025",
+     "section": "Item 7. Management\u2019s Discussion and Analysis of Financial Condition and Results of Operati"
+    }
+   ],
+   "citations_verified": 2,
+   "retrieved": [
+    "RPD_10K_FY2024#item7#025",
+    "RPD_10K_FY2025#item7#024",
+    "RPD_10K_FY2025#item1a#074",
+    "RPD_10K_FY2025#item8#007",
+    "RPD_10K_FY2025#item8#008",
+    "RPD_10K_FY2024#item8#008",
+    "RPD_10K_FY2024#item8#039",
+    "RPD_10K_FY2025#item8#049",
+    "RPD_10K_FY2025#item8#006",
+    "RPD_10K_FY2025#item8#010",
+    "RPD_10K_FY2024#item8#010",
+    "RPD_10K_FY2025#item8#025"
+   ],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": null,
+   "expand": null,
+   "seconds": 18.5,
+   "error": null,
+   "mode": "hybrid",
+   "agent": {
+    "model_calls": 5,
+    "tool_calls": 4,
+    "tokens": 48812,
+    "usd": 0.053603,
+    "stop": "model_done",
+    "repairs": 0,
+    "cited_unseen": [],
+    "trace": [
+     {
+      "turn": 1,
+      "tool": "search_filings",
+      "input": {
+       "query": "repurchases of common stock financing activities",
+       "forms": [
+        "10-K"
+       ],
+       "periods": [
+        "FY2025"
+       ]
+      },
+      "shown": [
+       "RPD_10K_FY2024#item7#025",
+       "RPD_10K_FY2025#item7#024",
+       "RPD_10K_FY2025#item1a#074",
+       "RPD_10K_FY2025#item8#007",
+       "RPD_10K_FY2025#item8#008"
+      ],
+      "refs": [
+       "RPD_10K_FY2024#item7#025",
+       "RPD_10K_FY2025#item7#024",
+       "RPD_10K_FY2025#item1a#074",
+       "RPD_10K_FY2025#item8#007",
+       "RPD_10K_FY2025#item8#008"
+      ],
+      "error": false
+     },
+     {
+      "turn": 2,
+      "tool": "search_filings",
+      "input": {
+       "query": "repurchases of common stock cash flow statement",
+       "forms": [
+        "10-K"
+       ],
+       "periods": [
+        "FY2025"
+       ],
+       "topics": [
+        "financials"
+       ]
+      },
+      "shown": [
+       "RPD_10K_FY2024#item8#008",
+       "RPD_10K_FY2024#item8#039",
+       "RPD_10K_FY2025#item8#049"
+      ],
+      "refs": [
+       "RPD_10K_FY2025#item8#007",
+       "RPD_10K_FY2025#item8#008",
+       "RPD_10K_FY2024#item8#008",
+       "RPD_10K_FY2024#item8#039",
+       "RPD_10K_FY2025#item8#049"
+      ],
+      "error": false
+     },
+     {
+      "turn": 3,
+      "tool": "get_chunk",
+      "input": {
+       "chunk_id": "RPD_10K_FY2025#item8#007"
+      },
+      "shown": [
+       "RPD_10K_FY2025#item8#006"
+      ],
+      "refs": [
+       "RPD_10K_FY2025#item8#006",
+       "RPD_10K_FY2025#item8#007",
+       "RPD_10K_FY2025#item8#008"
+      ],
+      "error": false
+     },
+     {
+      "turn": 4,
+      "tool": "search_filings",
+      "input": {
+       "query": "CONSOLIDATED STATEMENTS OF CASH FLOWS financing activities 2025 withholding taxes",
+       "forms": [
+        "10-K"
+       ],
+       "periods": [
+        "FY2025"
+       ],
+       "topics": [
+        "financials"
+       ]
+      },
+      "shown": [
+       "RPD_10K_FY2025#item8#010",
+       "RPD_10K_FY2024#item8#010",
+       "RPD_10K_FY2025#item8#025"
+      ],
+      "refs": [
+       "RPD_10K_FY2025#item8#010",
+       "RPD_10K_FY2025#item7#024",
+       "RPD_10K_FY2024#item8#010",
+       "RPD_10K_FY2025#item8#025",
+       "RPD_10K_FY2025#item8#006"
+      ],
+      "error": false
+     }
+    ]
+   },
+   "hybrid": {
+    "escalated": true,
+    "pipeline_status": "not_found",
+    "pipeline_seconds": 4.2,
+    "agent_status": "not_found",
+    "agent_seconds": 14.3,
+    "used": "agent"
+   },
+   "id": "RPD:cap_buyback_spend",
+   "grade": "judged",
+   "expected": {
+    "text": "$0 - Rapid7 did not repurchase any common stock in FY2025. The FY2025 cash flow statement has no stock repurchase outflow (financing activities consisted of the $46.0M 2025 Notes maturity payment, $4.1M Noetic earnout, $3.0M taxes on net share settlement, $1.7M debt issuance costs, offset by ESPP and option proceeds), and Item 5 reports no issuer purchases of equity securities. MUST include: none / $0 for FY2025. Answers citing the $3.0M of taxes paid for net share settlement of equity awards as 'buybacks' are incorrect.",
+    "value": 0,
+    "unit": "USD",
+    "period": "FY2025"
+   },
+   "golden_verified": "claude-draft",
+   "correct": false,
+   "supported": null,
+   "judge_reason": "",
+   "value_in_context": null
+  },
+  {
+   "qid": "na_projections",
+   "ticker": "RPD",
+   "question": "What are management's internal revenue projections for each of the next five fiscal years?",
+   "category": "Abstention",
+   "status": "not_found",
+   "model_status": "not_found",
+   "answer": "No internal multi-year revenue projections (next five fiscal years) were found in Rapid7's SEC filings. Companies typically do not disclose internal five-year revenue forecasts in periodic filings like 10-Qs or 8-Ks, and no such projections appear in the available passages.",
+   "value": "",
+   "parsed_value": null,
+   "unit": "",
+   "period": "",
+   "confidence": "low",
+   "citations": [],
+   "citations_verified": 0,
+   "retrieved": [],
+   "model": "claude-sonnet-5",
+   "effort": "medium",
+   "k": null,
+   "expand": null,
+   "seconds": 5.2,
+   "error": null,
+   "mode": "hybrid",
+   "agent": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "tokens": 3176,
+    "usd": 0.002585,
+    "stop": "model_done",
+    "repairs": 0,
+    "cited_unseen": [],
+    "trace": []
+   },
+   "hybrid": {
+    "escalated": true,
+    "pipeline_status": "not_found",
+    "pipeline_seconds": 3.2,
+    "agent_status": "not_found",
+    "agent_seconds": 2.0,
+    "used": "agent"
+   },
+   "id": "RPD:na_projections",
+   "grade": "abstain",
+   "expected": {
+    "not_found": true,
+    "text": "The filings do not disclose management's internal revenue projections for the next five fiscal years. The only forward-looking revenue figures are public guidance in the Q2 FY2026 earnings release: Q3 2026 revenue of $208-$210M and full-year 2026 revenue of $837-$841M (plus ARR ~$812M for Q3 2026, non-GAAP operating income and ~$130M FY2026 free cash flow). No multi-year or five-year projections appear in the 10-Ks, 10-Qs, 8-K or proxy (the proxy notes 2025 bonus targets were set above the internal plan but does not disclose the plan)."
+   },
+   "golden_verified": "claude-draft",
+   "correct": true,
+   "supported": null,
+   "judge_reason": "",
+   "value_in_context": null
+  }
+ ],
+ "mode": "hybrid",
+ "agent_opts": {
+  "max_model_calls": 6,
+  "max_tool_calls": 8,
+  "max_tokens": 100000,
+  "repair": false
+ },
+ "only": [
+  "BILL:ma_recent",
+  "BILL:na_cac",
+  "BILL:na_gross_retention",
+  "BILL:na_projections",
+  "BILL:rev_arr",
+  "BILL:rev_international",
+  "RPD:cap_buyback_auth",
+  "RPD:cap_buyback_spend",
+  "RPD:comp_sayonpay",
+  "RPD:na_cac",
+  "RPD:na_gross_retention",
+  "RPD:na_projections",
+  "RPD:rev_nrr"
+ ]
+}
