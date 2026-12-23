@@ -410,7 +410,7 @@ Cost $1.43 ($1.18 answering, $0.25 judging). Compared with the pipeline's held-o
 - **Both sets together:** pipeline 108/117, agent mode 112/117; 6 flips better and 2 worse, exact two-sided sign test p = 0.29 (`evalstats.sign_test(6, 2)`). The same direction on both sets and a larger gap on the held-out company, mostly from questions where the pipeline's one search missed, but still short of a detectable accuracy difference.
 - **BOX is now used** for agent mode: a later change to `prompts/agent.md` or the budgets cannot be validated on it as a held-out company again.
 
-### Hybrid mode: the pipeline first, agent mode on its non-answers (2026-11-22; simulated, free)
+### Hybrid mode: the pipeline first, agent mode on its non-answers (2026-11-22; simulated, free; live run below)
 
 **The rule.** `--mode hybrid` (`filingroom/hybrid.py`, CLI only) answers each question with the pipeline, called exactly as in pipeline mode. If that row's final status, after quote verification, is `not_found` or `unsupported`, agent mode answers the same question with the same meter and the agent budget flags, and its row replaces the pipeline's unless it is an `error` (then the pipeline's row is kept). A pipeline `error` is not escalated. The agent package, and langgraph with it, is imported only at the point of escalation (subprocess test). Rows have every pipeline key plus `mode: "hybrid"` and `hybrid` (escalated, the pipeline's status and time, and when escalated the agent's status and time and which answer was used); escalated rows also keep the agent's `agent` block, and their `seconds` is both steps. Evals follow the agent-mode rules: `--ids` or `--full`, results in `results/agent/` and `CHANGELOG-agent-evals.md`, BOX only with `--final`.
 
@@ -429,4 +429,22 @@ Cost $1.43 ($1.18 answering, $0.25 judging). Compared with the pipeline's held-o
 - **Abstention held.** On the 12 items where not disclosed is the right answer, the agent also returned not found on all 12.
 - **Cost.** Not-found questions are the agent's most expensive (about $0.043 each, against its $0.030 average), so 20 escalations in 120 questions cost more than their share suggests: 1.30x the pipeline, roughly $0.29 extra per company.
 - **What it cannot fix.** A wrong answer the pipeline returns as answered is never escalated, which is why the hybrid misses RPD:gov_activist and BOX:gov_structure, both of which agent mode got right.
-- **Caveats.** The rule was chosen after both modes' results, BOX included, had been seen, so this is an in-sample estimate and not a held-out result. Each escalated item reuses one agent sample. The recorded agent costs assume the shared prompt prefix was cached; with only 6 or 7 escalations per company, the cost of writing that cache is spread over fewer questions, so the real cost could be slightly higher. The latencies combine runs from September and November. Hybrid mode itself has not been run live.
+- **Caveats.** The rule was chosen after both modes' results, BOX included, had been seen, so this is an in-sample estimate and not a held-out result. Each escalated item reuses one agent sample. The recorded agent costs assume the shared prompt prefix was cached; with only 6 or 7 escalations per company, the cost of writing that cache is spread over fewer questions, so the real cost could be slightly higher. The latencies combine runs from September and November. Hybrid mode had not been run live when this was written; the next section has the live run.
+
+### Hybrid mode, first live run (2026-12-23; paid, $0.88)
+
+The 13 tuning-set questions (6 BILL, 7 RPD) that the pipeline left `not_found` in `results/2026-09-27_1616_recency.json`, run once with answer prompt v1 and the default budgets: `results/agent/2026-12-23_1607_hybrid13.json`. Scores use the answer key as reviewed on 2026-12-23, which accepts "not found" for RPD:cap_buyback_spend; the results file, graded on the earlier key, says 10/13 (the earlier key gives the pipeline 10 and the simulation 12).
+
+| Metric | Pipeline (recorded) | Hybrid (simulated) | Hybrid (live) |
+|---|---|---|---|
+| Correct | 11/13 | 13/13 | 11/13 |
+| Escalated | – | 13 | 12 |
+| Agent step cost | – | $0.578 | $0.543 |
+| Mean latency | 4.1 s | 13.9 s | 12.1 s |
+
+- **Better than the pipeline: RPD:comp_sayonpay** (91%), as simulated.
+- **Predicted but not repeated: BILL:rev_international.** One `list_filings` call and four searches used up the six model calls, and the agent answered `not_found`. The recorded run found the 2% figure on its sixth call, so that success was marginal.
+- **Worse than the pipeline: BILL:na_projections.** The live pipeline step gave FY2027 guidance, said no five-year projections were found, and still marked the row `answered`, so nothing escalated. The agent step did not cause it.
+- **Abstention.** On the 7 not-disclosed items that escalated, the agent returned `not_found` every time.
+- **Limits.** Two step-limit stops (BILL:rev_international, RPD:cap_buyback_auth), no errors, and the agent's row was kept for all 12.
+- **What it shows.** Cost and latency were close to the simulation; accuracy was not, because the simulation reuses one sample per step. One better and one worse on 13 questions chosen for having failed says nothing about whether the mode helps. The pipeline has since moved to answer prompt v2, which this run does not cover.
